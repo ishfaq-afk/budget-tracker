@@ -34,6 +34,10 @@
   .link{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:0}
   .lacts{display:flex;gap:14px;align-items:center}
   a.link{text-decoration:none;text-transform:none;letter-spacing:0}
+  a.inbox{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;text-transform:none;letter-spacing:0;
+           font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:999px;box-shadow:0 1px 3px rgba(47,125,91,.35)}
+  .label:has(a.inbox){margin-bottom:8px}
+  .lacts, .lacts *{white-space:nowrap}
 
   /* weeks */
   .weeks{display:grid;gap:5px}
@@ -179,7 +183,7 @@
 <main>
   <section id="weekly" class="panel active">
     <div class="card">
-      <p class="label">Market visits <span class="lacts"><a class="link inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener">📥 Inbox</a><button class="link" id="addVisit">+ Add visit</button></span></p>
+      <p class="label">Market visits <span class="lacts"><a class="inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send receipts here</span></a><button class="link" id="addVisit">+ Add visit</button></span></p>
       <div class="weeks" id="weeks"></div>
       <div class="wsum" id="wsum"></div>
       <ul class="report" id="report"></ul>
@@ -203,7 +207,7 @@
 
   <section id="monthly" class="panel">
     <div class="card mcard">
-      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly items · <span id="mLbl"></span></span><span class="lacts"><a class="link inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener">📥 Inbox</a><button class="link" id="mAddVisit">+ Add visit</button></span></p>
+      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly<span id="mLbl" hidden></span></span><span class="lacts"><a class="inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send receipts here</span></a><button class="link" id="mAddVisit">+ Add visit</button></span></p>
       <div class="prog"><div id="mBar"></div></div>
       <div class="msum"><span id="mCount"></span><span>Spent this month <b id="mSpent"></b></span></div>
       <div class="mstamp" id="mStamp" hidden>DONE</div>
