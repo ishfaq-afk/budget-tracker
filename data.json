@@ -116,7 +116,9 @@
  ],
  "mItemsT": 1796159053549,
  "checks": {},
- "mChecks": {},
+ "mChecks": {
+  "2026-12": {}
+ },
  "period": "2026-11-30",
  "done": {},
  "visits": [],
