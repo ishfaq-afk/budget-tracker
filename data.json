@@ -119,26 +119,26 @@
   "5npd0v8": {
    "c": true,
    "q": "3",
-   "v": "2isp5bl",
-   "t": 1796162761242
+   "v": null,
+   "t": 1796162804418
   },
   "4uzahmd": {
    "c": true,
    "q": "2",
-   "v": "2isp5bl",
-   "t": 1796162761242
+   "v": null,
+   "t": 1796162804418
   },
   "jwtuah3": {
-   "c": true,
+   "c": false,
    "q": "2",
-   "v": "2isp5bl",
-   "t": 1796162761242
+   "v": null,
+   "t": 1796162808625
   },
   "rljdgq4": {
    "c": true,
    "q": "6",
-   "v": "2isp5bl",
-   "t": 1796162761242
+   "v": null,
+   "t": 1796162804418
   }
  },
  "mChecks": {
@@ -146,88 +146,30 @@
    "7fqd6ew": {
     "c": true,
     "q": "1",
-    "v": "2isp5bl",
+    "v": null,
     "d": "2026-12-01",
-    "t": 1796162761242
+    "t": 1796162804418
    },
    "nk92asa": {
     "c": true,
     "q": "1",
-    "v": "2isp5bl",
+    "v": null,
     "d": "2026-12-01",
-    "t": 1796162761242
+    "t": 1796162804418
    },
    "wjxa4xt": {
     "c": true,
     "q": "3",
-    "v": "2isp5bl",
+    "v": null,
     "d": "2026-12-01",
-    "t": 1796162761242
+    "t": 1796162804418
    }
   }
  },
  "period": "2026-11-30",
  "done": {},
- "visits": [
-  {
-   "id": "2isp5bl",
-   "date": "2026-12-01",
-   "shop": "Superior Grocers",
-   "amount": "32.15",
-   "receipt": "receipts/2026-12-01-2isp5bl.jpg",
-   "items": [
-    {
-     "name": "Onion",
-     "qty": "3",
-     "unit": "lbs",
-     "price": 2.97
-    },
-    {
-     "name": "Tomatoes",
-     "qty": "2",
-     "unit": "lbs",
-     "price": 2.58
-    },
-    {
-     "name": "Cilantro",
-     "qty": "2",
-     "unit": "bunch",
-     "price": 1
-    },
-    {
-     "name": "Banana",
-     "qty": "6",
-     "unit": "pcs",
-     "price": 1.62
-    },
-    {
-     "name": "Rice",
-     "qty": "1",
-     "unit": "bag",
-     "price": 18.99
-    },
-    {
-     "name": "Eggs",
-     "qty": "1",
-     "unit": "dozen",
-     "price": 3.49
-    },
-    {
-     "name": "Garlic",
-     "qty": "3",
-     "unit": "pcs",
-     "price": 1.5
-    }
-   ],
-   "receiptTotal": "37.14",
-   "excluded": [
-    {
-     "name": "Greek yogurt",
-     "price": 4.99
-    }
-   ],
-   "t": 1796162761242
-  }
- ],
- "deleted": []
+ "visits": [],
+ "deleted": [
+  "2isp5bl"
+ ]
 }
