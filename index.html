@@ -32,6 +32,8 @@
   .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
   .label span{font-weight:500;text-transform:none;letter-spacing:0}
   .link{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:0}
+  .lacts{display:flex;gap:14px;align-items:center}
+  a.link{text-decoration:none;text-transform:none;letter-spacing:0}
 
   /* weeks */
   .weeks{display:grid;gap:5px}
@@ -177,7 +179,7 @@
 <main>
   <section id="weekly" class="panel active">
     <div class="card">
-      <p class="label">Market visits <button class="link" id="addVisit">+ Add visit</button></p>
+      <p class="label">Market visits <span class="lacts"><a class="link inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener">📥 Inbox</a><button class="link" id="addVisit">+ Add visit</button></span></p>
       <div class="weeks" id="weeks"></div>
       <div class="wsum" id="wsum"></div>
       <ul class="report" id="report"></ul>
@@ -201,7 +203,7 @@
 
   <section id="monthly" class="panel">
     <div class="card mcard">
-      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly items · <span id="mLbl"></span></span><button class="link" id="mAddVisit">+ Add visit</button></p>
+      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly items · <span id="mLbl"></span></span><span class="lacts"><a class="link inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener">📥 Inbox</a><button class="link" id="mAddVisit">+ Add visit</button></span></p>
       <div class="prog"><div id="mBar"></div></div>
       <div class="msum"><span id="mCount"></span><span>Spent this month <b id="mSpent"></b></span></div>
       <div class="mstamp" id="mStamp" hidden>DONE</div>
