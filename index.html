@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Budget">
+<title>Budget Tracker</title>
+<style>
+  :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#8a8a8e;--line:#e6e4df;--accent:#2f7d5b;--soft:#e3f1ea;--red:#c44}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);
+       display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  input,select,button{font-family:inherit;color:inherit}
+  input,select{font-size:16px}
+
+  header{padding:8px 12px 0;flex:none}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .top h1{font-size:17px;margin:0}
+  .month{display:flex;align-items:center;font-weight:600;font-size:14px}
+  .month button{border:0;background:none;font-size:20px;padding:0 8px;color:var(--accent)}
+  .tabs{display:flex;gap:4px;background:#e9e7e2;border-radius:10px;padding:3px}
+  .tab{flex:1;border:0;background:none;padding:7px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+  .tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+  main{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 12px 0}
+  .panel{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}
+  .panel.active{display:flex}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+  .label span{font-weight:500;text-transform:none;letter-spacing:0}
+  .link{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:0}
+
+  /* weeks */
+  .weeks{display:grid;gap:5px}
+  .wk{position:relative;border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 1px;text-align:center;line-height:1.2;min-height:52px;overflow:hidden}
+  .wk b{display:block;font-size:13px}
+  .wk small{display:block;font-size:10.5px;color:var(--muted)}
+  .wk i{font-style:normal;display:block;font-size:10.5px;font-weight:700;color:var(--ink)}
+  .wk.current{background:var(--soft);border-color:var(--accent)}
+  .wk.current b{color:var(--accent)}
+  .wk.past{background:#efeeeb;filter:grayscale(1);opacity:.5}
+  .wk.sel{box-shadow:0 0 0 2px var(--ink) inset}
+  .stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .stamp span{transform:rotate(-18deg);border:2px solid #1f9d55;color:#1f9d55;background:rgba(255,255,255,.75);
+              font-size:11px;font-weight:900;letter-spacing:.08em;padding:1px 5px;border-radius:5px}
+
+  /* report */
+  .report{list-style:none;margin:8px 0 0;padding:0;max-height:max(100px, calc(100dvh - 745px));overflow-y:auto;
+          -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .report.fit{-webkit-mask-image:none;mask-image:none}
+  .wsum{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+  .wsum b{color:var(--ink)}
+  .report li{display:flex;align-items:center;gap:8px;height:32px;border-top:1px solid var(--line);font-size:14px}
+  .report .d{width:44px;color:var(--muted);font-size:13px}
+  .report .s{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .report .n{color:var(--muted);font-size:12px}
+  .report .a{font-weight:700;min-width:58px;text-align:right}
+  .report img{width:24px;height:24px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+  .report .noimg{width:24px}
+  .report .empty{justify-content:center;color:var(--muted);font-size:13px}
+
+  /* items */
+  .items{flex:1;min-height:0;display:flex;flex-direction:column}
+  .items ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0}
+  .items li{display:flex;align-items:center;gap:6px;height:29px;border-bottom:1px solid var(--line)}
+  .items li:last-child{border-bottom:0}
+  .items li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+  .items .nm{flex:1;min-width:0;font-size:15px;border:0;background:none;padding:3px 2px;text-overflow:ellipsis}
+  .items.editing .nm{border:1px solid var(--line);border-radius:6px;background:#fff}
+  .items li.done .nm{color:var(--accent);font-weight:600}
+  .items .qty{width:48px;height:25px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;text-align:center;background:#fff}
+  .items .qty:disabled{background:#f1f0ec;color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+  .items select{width:66px;height:25px;padding:0 2px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px}
+  .items .del{display:none;border:0;background:none;color:var(--red);font-size:20px;padding:0 2px;width:22px}
+  .items.editing .del{display:block}
+  .add{display:flex;gap:6px;margin-top:6px;flex:none}
+  .add input{flex:1;height:32px;padding:4px 8px;border:1px solid var(--line);border-radius:7px}
+  .btn{border:0;background:var(--accent);color:#fff;font-weight:600;font-size:14px;padding:0 12px;height:32px;border-radius:7px}
+  .reset{font-size:11px;color:var(--muted);margin-top:5px;text-align:center;flex:none}
+
+  .total{flex:none;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .total .t{font-size:14px;font-weight:600}
+  .total .t small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .total b{font-size:22px}
+  .placeholder{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+  /* monthly */
+  .mcard{position:relative;overflow:hidden}
+  .prog{height:8px;background:#ecebe7;border-radius:6px;overflow:hidden;margin:2px 0 8px}
+  .prog div{height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+  .msum{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+  .msum b{font-size:20px;color:var(--ink)}
+  .mstamp{position:absolute;right:14px;top:30px;transform:rotate(-14deg);border:2.5px solid #1f9d55;color:#1f9d55;
+          font-weight:900;font-size:16px;letter-spacing:.1em;padding:2px 10px;border-radius:7px;background:rgba(255,255,255,.85)}
+  .items .dt{width:36px;font-size:11px;color:var(--muted);text-align:center;flex:none}
+
+  /* sync dot */
+  .top h1{display:flex;align-items:center;gap:6px}
+  .sync{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#b9b6ae;position:relative}
+  .sync::after{content:"";position:absolute;inset:-10px}
+  .sync.ok{background:#1f9d55}.sync.busy{background:#e0a800}.sync.error{background:var(--red)}.sync.local{background:#7aa7d6}
+  .smsg{font-size:13px;color:var(--muted);margin:0 0 10px}
+
+  /* summary */
+  .ytot{display:flex;justify-content:space-between;align-items:baseline}
+  .ytot b{font-size:26px}
+  .ytot small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .yrnav{display:flex;align-items:center;gap:2px;font-weight:700;font-size:14px}
+  .yrnav button{border:0;background:none;color:var(--accent);font-size:20px;padding:0 8px}
+  .mlist{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow-y:auto}
+  .mlist li{display:grid;grid-template-columns:44px 1fr 86px;align-items:center;gap:8px;height:calc((100% - 0px)/12);min-height:34px;border-bottom:1px solid var(--line)}
+  .mlist li:last-child{border-bottom:0}
+  .mlist .mn{font-weight:700;font-size:14px}
+  .mlist .bar{height:12px;background:#f0efeb;border-radius:6px;overflow:hidden}
+  .mlist .bar div{height:100%;background:var(--accent);border-radius:6px}
+  .mlist .amt{text-align:right;font-weight:700;font-size:14px}
+  .mlist .amt small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .mlist li.now .mn{color:var(--accent)}
+  .mlist li.future{opacity:.4}
+  .mlist li.zero .amt{color:var(--muted);font-weight:500}
+
+  /* schedule (copied from paper) */
+  .sched{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+  .sched th,.sched td{border:1px solid var(--line);text-align:center;height:52px;padding:2px}
+  .sched th{font-size:13px;color:var(--muted);height:auto;padding:8px 2px;line-height:1.35}
+  .sched th b{display:block;color:var(--ink);font-size:15px}
+  .sched td:first-child{text-align:left;padding-left:8px;font-weight:600}
+  .sched .ok{color:var(--accent);font-size:20px;font-weight:700}
+  .sched .star{color:#d08a00}
+  .sched .note{font-size:13px;font-weight:600}
+  .snote{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+  /* bottom sheet */
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:10}
+  .sheet-bg.open{display:block}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto}
+  .sheet h3{margin:0 0 10px;font-size:17px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .f{display:flex;flex-direction:column;gap:3px}
+  .f span{font-size:12px;color:var(--muted)}
+  .f input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;height:38px}
+  .f input[type=date]{-webkit-appearance:none;appearance:none}
+  .rc{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .rc label{flex:1;height:38px;display:flex;align-items:center;justify-content:center;border:1px dashed #b9b6ae;border-radius:8px;font-size:14px;color:var(--accent);font-weight:600;background:#fff}
+  .rc img{height:60px;max-width:90px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  .bought{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:8px;font-size:14px;max-height:140px;overflow-y:auto}
+  .bought div{display:flex;justify-content:space-between;padding:3px 0}
+  .bought .none{color:var(--muted)}
+  .acts{display:flex;gap:8px;margin-top:12px}
+  .acts button{flex:1;height:42px;border-radius:10px;border:0;font-weight:700;font-size:15px}
+  .save{background:var(--accent);color:#fff}
+  .cancel{background:#e9e7e2}
+  .delete{background:#fbe9e9;color:var(--red);flex:0 0 90px !important}
+
+  .viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20}
+  .viewer.open{display:flex}
+  .viewer img{max-width:100%;max-height:100%}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Budget Tracker <button class="sync local" id="syncBtn" aria-label="Sync settings"></button></h1>
+    <div class="month"><button id="prevM" aria-label="Previous month">‹</button><span id="monthLbl"></span><button id="nextM" aria-label="Next month">›</button></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="weekly">Weekly</button>
+    <button class="tab" data-tab="monthly">Monthly</button>
+    <button class="tab" data-tab="summary">Summary</button>
+    <button class="tab" data-tab="schedule">Schedule</button>
+  </nav>
+</header>
+
+<main>
+  <section id="weekly" class="panel active">
+    <div class="card">
+      <p class="label">Market visits <button class="link" id="addVisit">+ Add visit</button></p>
+      <div class="weeks" id="weeks"></div>
+      <div class="wsum" id="wsum"></div>
+      <ul class="report" id="report"></ul>
+    </div>
+
+    <div class="card items" id="itemsCard">
+      <p class="label">This week's items <span><span id="itemCount"></span> · <button class="link" id="editBtn">Edit</button></span></p>
+      <ul id="items"></ul>
+      <div class="add">
+        <input id="newItem" placeholder="Add item…" enterkeyhint="done">
+        <button class="btn" id="addBtn">Add</button>
+      </div>
+      <div class="reset" id="resetLbl"></div>
+    </div>
+
+    <div class="card total">
+      <div class="t">Total expenses till now<small id="weekTot"></small></div>
+      <b id="total">$0</b>
+    </div>
+  </section>
+
+  <section id="monthly" class="panel">
+    <div class="card mcard">
+      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly items · <span id="mLbl"></span></span><button class="link" id="mAddVisit">+ Add visit</button></p>
+      <div class="prog"><div id="mBar"></div></div>
+      <div class="msum"><span id="mCount"></span><span>Spent this month <b id="mSpent"></b></span></div>
+      <div class="mstamp" id="mStamp" hidden>DONE</div>
+    </div>
+    <div class="card items" id="mItemsCard">
+      <p class="label">Items <span>bought on · qty · unit · <button class="link" id="mEditBtn">Edit</button></span></p>
+      <ul id="mItems"></ul>
+      <div class="add">
+        <input id="mNewItem" placeholder="Add monthly item…" enterkeyhint="done">
+        <button class="btn" id="mAddBtn">Add</button>
+      </div>
+      <div class="reset" id="mResetLbl"></div>
+    </div>
+  </section>
+
+  <section id="summary" class="panel">
+    <div class="card">
+      <p class="label">Expense summary <span class="yrnav"><button id="prevY" aria-label="Previous year">‹</button><span id="yLbl"></span><button id="nextY" aria-label="Next year">›</button></span></p>
+      <div class="ytot"><div><span style="font-size:14px;font-weight:600">Total till now</span><small id="yInfo"></small></div><b id="yTotal"></b></div>
+    </div>
+    <div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:8px">
+      <p class="label">By month <span>tap a month to open it</span></p>
+      <ul class="mlist" id="mlist"></ul>
+    </div>
+  </section>
+
+  <section id="schedule" class="panel">
+    <div class="card">
+      <p class="label">Meal schedule</p>
+      <table class="sched">
+        <thead><tr>
+          <th>Day</th>
+          <th><b>Bfast</b>7 ⇒ 5</th>
+          <th><b>Lunch</b>7</th>
+          <th><b>Dinner</b>7 ⇒ 14 ⇒ 21</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Friday</td><td class="ok">✓</td><td class="note">Masjid</td><td class="ok">✓</td></tr>
+          <tr><td>Sat</td><td></td><td></td><td class="ok">✓</td></tr>
+          <tr><td>Sun</td><td></td><td></td><td class="ok">✓</td></tr>
+          <tr><td><span class="star">*</span> Mon</td><td class="ok">✓</td><td style="color:var(--muted)">✗</td><td></td></tr>
+          <tr><td>Tues</td><td class="ok">✓</td><td></td><td></td></tr>
+          <tr><td><span class="star">*</span> Wed</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+          <tr><td><span class="star">*</span> Thurs</td><td class="ok">✓</td><td></td><td class="note">Nahin</td></tr>
+        </tbody>
+      </table>
+      <p class="snote">$ ⇒ 40</p>
+    </div>
+  </section>
+</main>
+
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet">
+    <h3 id="sheetTitle">New visit</h3>
+    <div class="grid2">
+      <label class="f"><span>Date</span><input type="date" id="vDate"></label>
+      <label class="f"><span>Amount ($)</span><input type="number" inputmode="decimal" id="vAmt" placeholder="0.00"></label>
+    </div>
+    <label class="f" style="margin-top:8px"><span>Shop name</span><input type="text" id="vShop" placeholder="e.g. Walmart"></label>
+    <div class="rc">
+      <label for="vRcpt" id="rcptBtn">📷 Add receipt</label>
+      <input type="file" id="vRcpt" accept="image/*" hidden>
+      <img id="rcptThumb" alt="Receipt" hidden>
+    </div>
+    <div class="f" style="margin-top:8px"><span id="boughtLbl">Items bought</span></div>
+    <div class="bought" id="bought"></div>
+    <div class="acts">
+      <button class="delete" id="vDel" hidden>Delete</button>
+      <button class="cancel" id="vCancel">Cancel</button>
+      <button class="save" id="vSave">Save</button>
+    </div>
+  </div>
+</div>
+<div class="sheet-bg" id="setBg">
+  <div class="sheet">
+    <h3>Sync</h3>
+    <p class="smsg" id="syncMsg"></p>
+    <label class="f"><span>GitHub key (only needed for this phone to save its own changes)</span>
+      <input type="password" id="tokIn" placeholder="github_pat_…" autocomplete="off"></label>
+    <p class="snote">The key is stored only in this phone's browser, never in the repo.</p>
+    <div class="acts">
+      <button class="cancel" id="setClose">Close</button>
+      <button class="cancel" id="syncNow">Refresh</button>
+      <button class="save" id="tokSave">Save key</button>
+    </div>
+  </div>
+</div>
+<div class="viewer" id="viewer"><img id="viewImg" alt="Receipt"></div>
+
+<script>
+/* All data lives in data.json in the GitHub repo (Claude adds receipts there).
+   items:  [{id, name, unit}]                 itemsT / mItemsT: last-changed time of each list
+   checks: {itemId: {c: ticked, q: qty, v: visitId it was saved into, t: changed-at}}  -> this week's list
+   period: 'YYYY-MM-DD' Monday whose 8 AM started the current list
+   done:   {'YYYY-MM-DD' (Monday): true}  -> weeks where every item got ticked
+   mItems / mChecks: monthly list, mChecks keyed by 'YYYY-MM' ({c,q,v,d: date bought,t})
+   visits: [{id, date:'YYYY-MM-DD', shop, amount, receipt: 'receipts/x.jpg', items:[{name,qty,unit}], t}]
+   deleted: [visitIds removed] */
+const GH = { owner:'ishfaq-afk', repo:'budget-tracker', branch:'main' };
+const RAW = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/`;
+const KEY = 'budget-tracker-v7', TOKEN_KEY = 'budget-tracker-gh-token';
+const RESET_HOUR = 8;                       // list resets Monday 8 AM
+const UNITS = ['pcs','lbs','oz','kg','g','bunch','dozen','pack','bag','box','gal','L'];
+const DEFAULT_ITEMS = [['Cilantro','bunch'],['Bell pepper','pcs'],['Mushroom','pack'],['Onion','lbs'],['Chili','oz'],
+  ['Tomatoes','lbs'],['Cauliflower','pcs'],['লাউ','pcs'],['ঝিঙা','lbs'],['কলা','pcs'],['শসা','pcs']];
+const DEFAULT_MONTHLY = [['গুঁড়া মরিচ','pack'],['চাল','bag'],['মসুর ডাল','lbs'],['রুই মাছ','pcs'],['দুধ','gal'],['চা পাতা','pack'],
+  ['মুগ ডাল','lbs'],['ডিম','dozen'],['আলু','lbs'],['রসুন','lbs'],['আদা','lbs']];
+
+const uid = () => Math.random().toString(36).slice(2,9);
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dow = d => (d.getDay()+6)%7;                                  // Mon=0 … Sun=6
+const mondayKey = d => { const m = new Date(d); m.setDate(m.getDate()-dow(m)); return ymd(m); };
+function periodKey(now = new Date()){                               // Monday 8 AM that began the current list
+  const m = new Date(now); m.setDate(m.getDate()-dow(m)); m.setHours(RESET_HOUR,0,0,0);
+  if(m > now) m.setDate(m.getDate()-7);
+  return ymd(m);
+}
+const rsrc = r => !r ? '' : r.startsWith('data:') || r.startsWith('http') ? r : RAW + r;
+
+function freshState(){
+  return { items: DEFAULT_ITEMS.map(([name,unit])=>({id:uid(),name,unit})), itemsT:0,
+           mItems: DEFAULT_MONTHLY.map(([name,unit])=>({id:uid(),name,unit})), mItemsT:0,
+           checks:{}, mChecks:{}, period: periodKey(), done:{}, visits:[], deleted:[] };
+}
+function normalize(s){ const f = freshState(); for(const k in f) if(s[k]===undefined) s[k] = f[k]; return s; }
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.items) return normalize(s); }catch(e){} return freshState(); }
+
+/* ---------- change tracking: every entry gets a "t" time when it changes, so phone + Claude edits merge ---------- */
+let snap = {};
+function walk(fn){
+  Object.entries(state.checks).forEach(([id,o])=>fn('c:'+id,o));
+  Object.entries(state.mChecks).forEach(([m,g])=>Object.entries(g).forEach(([id,o])=>fn(`m:${m}:${id}`,o)));
+  state.visits.forEach(v=>fn('v:'+v.id,v));
+}
+const body = o => { const {t, ...r} = o; return JSON.stringify(r); };
+function takeSnap(){ snap = {items:JSON.stringify(state.items), mItems:JSON.stringify(state.mItems)}; walk((k,o)=>snap[k]=body(o)); }
+function stampChanges(){
+  const now = Date.now();
+  walk((k,o)=>{ const j = body(o); if(snap[k]!==j){ o.t = now; snap[k] = j; } });
+  ['items','mItems'].forEach(k=>{ const j = JSON.stringify(state[k]); if(snap[k]!==j){ state[k+'T'] = now; snap[k] = j; } });
+}
+function mergeGroup(L={}, R={}){ const o = {...L}; for(const k in R) if(!o[k] || (R[k].t||0) > (o[k].t||0)) o[k] = R[k]; return o; }
+function merge(L, R){
+  const o = JSON.parse(JSON.stringify(L));
+  o.deleted = [...new Set([...(L.deleted||[]), ...(R.deleted||[])])];
+  const vm = {}; L.visits.forEach(v=>vm[v.id]=v);
+  (R.visits||[]).forEach(v=>{ if(!vm[v.id] || (v.t||0) > (vm[v.id].t||0)) vm[v.id] = v; });
+  o.visits = Object.values(vm).filter(v=>!o.deleted.includes(v.id));
+  if((R.itemsT||0) > (L.itemsT||0)){ o.items = R.items; o.itemsT = R.itemsT; }
+  if((R.mItemsT||0) > (L.mItemsT||0)){ o.mItems = R.mItems; o.mItemsT = R.mItemsT; }
+  if((R.period||'') > (L.period||'')){ o.period = R.period; o.checks = R.checks||{}; }
+  else if(R.period === L.period) o.checks = mergeGroup(L.checks, R.checks);
+  o.mChecks = {...L.mChecks}; for(const m in (R.mChecks||{})) o.mChecks[m] = mergeGroup(L.mChecks[m], R.mChecks[m]);
+  o.done = {...(R.done||{}), ...L.done};
+  return normalize(o);
+}
+
+/* ---------- GitHub sync ---------- */
+let token = ''; try{ token = localStorage.getItem(TOKEN_KEY) || ''; }catch(e){}
+let syncState = 'local', pushTimer = null;
+const api = (path, opt={}) => fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`, {
+  ...opt, cache:'no-store', headers:{ Accept:'application/vnd.github+json', Authorization:`Bearer ${token}`, ...(opt.headers||{}) } });
+const b64enc = str => { const b = new TextEncoder().encode(str); let s=''; for(let i=0;i<b.length;i+=0x8000) s += String.fromCharCode(...b.subarray(i,i+0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')), c=>c.charCodeAt(0)));
+async function getRemote(){
+  if(token){
+    const r = await api(`data.json?ref=${GH.branch}`);
+    if(r.status===404) return {data:null, sha:null};
+    if(!r.ok) throw new Error(r.status===401 ? 'GitHub key not accepted' : 'GitHub error '+r.status);
+    const j = await r.json(); return {data: JSON.parse(b64dec(j.content)), sha: j.sha};
+  }
+  const r = await fetch(RAW + 'data.json?t=' + Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error('Could not load data.json');
+  return {data: await r.json(), sha:null};
+}
+function setSync(s, msg){ syncState = s; const b = $('syncBtn'); if(b){ b.className = 'sync ' + s; b.title = msg || s; } $('syncMsg') && ($('syncMsg').textContent = msg || ''); }
+async function pull(){
+  setSync('busy', 'Loading…');
+  try{
+    const {data} = await getRemote();
+    if(data){ stampChanges(); state = merge(state, normalize(data)); takeSnap(); saveLocal(); }
+    if(checkReset()) {}
+    goKeep(); render();
+    if(token) schedulePush(0); else setSync('local', 'Showing latest data · your taps stay on this phone (no GitHub key)');
+  }catch(e){ setSync('error', e.message + ' — using data saved on this phone'); }
+}
+async function push(){
+  if(!token) return;
+  setSync('busy', 'Saving…');
+  try{
+    const {data, sha} = await getRemote();
+    if(data){ state = merge(state, normalize(data)); takeSnap(); }
+    const r = await api('data.json', {method:'PUT', body: JSON.stringify({
+      message:'Update from phone', content: b64enc(JSON.stringify(state, null, 1)), branch: GH.branch, ...(sha?{sha}:{}) })});
+    if(r.status===409 || r.status===422) return schedulePush(500);       // someone else saved first — retry with the new version
+    if(!r.ok) throw new Error('GitHub error '+r.status);
+    saveLocal(); render(); setSync('ok', 'Synced with GitHub · ' + new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+  }catch(e){ setSync('error', e.message + ' — will retry'); schedulePush(15000); }
+}
+function schedulePush(ms=1500){ if(!token) return; clearTimeout(pushTimer); pushTimer = setTimeout(push, ms); }
+async function uploadReceipt(id, dataUrl){
+  const path = `receipts/${id}.jpg`;
+  const r = await api(path, {method:'PUT', body: JSON.stringify({message:'Add receipt', content: dataUrl.split(',')[1], branch: GH.branch})});
+  if(!r.ok) throw new Error('Receipt upload failed');
+  return path;
+}
+
+function saveLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ alert('Phone storage is full.'); } }
+function save(){ stampChanges(); saveLocal(); schedulePush(); }
+
+let state = load(); takeSnap();
+let cur, editing = false, openVisit = null, draftReceipt = '';
+const $ = id => document.getElementById(id);
+const money = v => '$' + (Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum = arr => arr.reduce((s,v)=>s+(parseFloat(v.amount)||0),0);
+const allTicked = () => state.items.length>0 && state.items.every(i=>state.checks[i.id]?.c);
+
+/* Weeks = Monday–Sunday, cut at the month's edges; W4 runs to the month's last day (e.g. Dec: 12/01–06, 12/07–13, 12/14–20, 12/21–31) */
+function monthWeeks(y,m){
+  const last = new Date(y,m+1,0).getDate(), out = [];
+  for(let d=1; d<=last;){
+    const dt = new Date(y,m,d), e = Math.min(last, d + 6 - dow(dt));
+    out.push({s:d, e, mons:[mondayKey(dt)]}); d = e+1;
+  }
+  while(out.length > 4){ const x = out.pop(); out[3].e = x.e; out[3].mons.push(...x.mons); }   // extra days go into W4
+  return out;
+}
+const weeks = () => monthWeeks(cur.y, cur.m);
+const mPrefix = () => `${cur.y}-${pad(cur.m+1)}-`;
+const weekIndexOf = day => weeks().findIndex(w=>day>=w.s && day<=w.e);
+const monthVisits = () => state.visits.filter(v=>v.date.startsWith(mPrefix()));
+const weekVisits = w => monthVisits().filter(v=>weekIndexOf(+v.date.slice(8))===w).sort((a,b)=>a.date.localeCompare(b.date));
+function goToToday(){ const n = new Date(); cur = { y:n.getFullYear(), m:n.getMonth() }; cur.w = weekIndexOf(n.getDate()); }
+
+/* Monday 8 AM rollover */
+function checkReset(){
+  const k = periodKey();
+  if(state.period !== k){
+    if(allTicked()) state.done[state.period] = true;
+    state.checks = {}; state.period = k; save();
+    return true;
+  }
+  return false;
+}
+function updateDone(){ if(allTicked()) state.done[state.period] = true; else delete state.done[state.period]; }
+
+function renderWeeks(){
+  $('monthLbl').textContent = new Date(cur.y,cur.m,1).toLocaleString('en-US',{month:'short',year:'numeric'});
+  const M = pad(cur.m+1), ws = weeks(), thisMon = mondayKey(new Date());
+  $('weeks').style.gridTemplateColumns = `repeat(${ws.length},1fr)`;
+  $('weeks').innerHTML = '';
+  ws.forEach((w,i)=>{
+    const vs = weekVisits(i), lastMon = w.mons[w.mons.length-1];
+    const status = w.mons.includes(thisMon) ? 'current' : lastMon < thisMon ? 'past' : 'future';
+    const b = document.createElement('button');
+    b.className = `wk ${status}` + (i===cur.w ? ' sel' : '');
+    b.innerHTML = `<b>W${i+1}</b><small>${M}/${pad(w.s)}–${pad(w.e)}</small>` + (vs.length?`<i>${money(sum(vs))}</i>`:'') +
+                  (w.mons.every(k=>state.done[k]) ? '<div class="stamp"><span>DONE</span></div>' : '');
+    b.onclick = ()=>{ cur.w=i; render(); };
+    $('weeks').appendChild(b);
+  });
+}
+function renderReport(){
+  const ul = $('report'); ul.innerHTML = '';
+  const vs = weekVisits(cur.w), w = weeks()[cur.w], M = pad(cur.m+1);
+  $('wsum').innerHTML = `<span>W${cur.w+1} · ${M}/${pad(w.s)}–${M}/${pad(w.e)}</span><span>${vs.length} visit${vs.length===1?'':'s'} · <b>${money(sum(vs))}</b></span>`;
+  ul.classList.add('fit');
+  if(!vs.length){ ul.innerHTML = '<li class="empty">No visits this week — tap “+ Add visit”</li>'; return; }
+  vs.forEach(v=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="d">${v.date.slice(5).replace('-','/')}</span><span class="s"></span>
+      <span class="n">${v.items.length} items</span><span class="a">${money(parseFloat(v.amount)||0)}</span>` +
+      (v.receipt ? `<img src="${rsrc(v.receipt)}" alt="">` : '<span class="noimg"></span>');
+    li.querySelector('.s').textContent = v.shop || '—';
+    li.onclick = ()=>openSheet(v);
+    ul.appendChild(li);
+  });
+  const fade = ()=> ul.classList.toggle('fit', ul.scrollHeight - ul.scrollTop - ul.clientHeight < 4);
+  ul.onscroll = fade; fade();
+}
+function renderItems(){
+  const ul = $('items'); ul.innerHTML = '';
+  $('itemsCard').classList.toggle('editing', editing);
+  state.items.forEach((it,idx)=>{
+    const d = state.checks[it.id] || {};
+    const li = document.createElement('li');
+    li.className = d.c ? 'done' : '';
+    li.innerHTML = `<input type="checkbox" ${d.c?'checked':''}><input class="nm" ${editing?'':'readonly'}>
+      <input class="qty" type="number" inputmode="decimal" placeholder="qty" ${d.v?'disabled':''}>
+      <select>${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      <button class="del" aria-label="Remove">×</button>`;
+    const [cb, nm, qty, sel, del] = li.children;
+    nm.value = it.name; qty.value = d.q || '';
+    if(!UNITS.includes(it.unit)) sel.insertAdjacentHTML('afterbegin', `<option selected>${it.unit}</option>`);
+    const entry = ()=> (state.checks[it.id] ||= {c:false, q:'', v:null});
+    cb.onchange = ()=>{
+      // once ticked it stays ticked for the week — unticking needs a confirm
+      if(!cb.checked && !confirm(`Untick "${it.name}"? It stays ticked until Monday ${RESET_HOUR} AM otherwise.`)){ cb.checked = true; return; }
+      entry().c = cb.checked; if(!cb.checked) entry().v = null;
+      updateDone(); save(); renderItems(); renderWeeks();
+    };
+    nm.onclick = ()=>{ if(!editing){ cb.checked=!cb.checked; cb.onchange(); } };
+    nm.onchange = ()=>{ const v = nm.value.trim(); if(v){ it.name=v; save(); } else nm.value = it.name; };
+    qty.oninput = ()=>{ entry().q = qty.value; if(qty.value && !cb.checked){ entry().c = true; li.className='done'; cb.checked = true; updateDone(); renderWeeks(); updateCount(); } save(); };
+    sel.onchange = ()=>{ it.unit = sel.value; save(); };
+    del.onclick = ()=>{ if(confirm(`Remove "${it.name}"?`)){ state.items.splice(idx,1); delete state.checks[it.id]; updateDone(); save(); render(); } };
+    ul.appendChild(li);
+  });
+  updateCount();
+}
+/* items ticked but not yet saved into a visit — from both the weekly and this month's list */
+const mMonth = () => (state.mChecks[`${cur.y}-${pad(cur.m+1)}`] ||= {});
+function pending(){
+  const out = [], mc = mMonth();
+  state.items.forEach(i=>{ const c = state.checks[i.id]; if(c?.c && !c.v) out.push({name:i.name, qty:c.q||'', unit:i.unit, link:c}); });
+  state.mItems.forEach(i=>{ const c = mc[i.id]; if(c?.c && !c.v) out.push({name:i.name, qty:c.q||'', unit:i.unit, link:c}); });
+  return out;
+}
+function updateCount(){
+  const n = state.items.filter(i=>state.checks[i.id]?.c).length;
+  $('itemCount').textContent = `${n}/${state.items.length} ticked`;
+  const p = new Date(state.period+'T00:00'); p.setDate(p.getDate()+7);
+  $('resetLbl').textContent = `List resets Mon ${p.getMonth()+1}/${p.getDate()} at ${RESET_HOUR} AM`;
+}
+function renderTotal(){
+  $('total').textContent = money(sum(monthVisits()));
+  $('weekTot').textContent = weeks().map((w,i)=>`W${i+1}: ${money(sum(weekVisits(i)))}`).join(' · ');
+}
+let mEditing = false;
+function renderMonthly(){
+  const mc = mMonth(), ul = $('mItems'); ul.innerHTML = '';
+  $('mItemsCard').classList.toggle('editing', mEditing);
+  state.mItems.forEach((it,idx)=>{
+    const d = mc[it.id] || {};
+    const li = document.createElement('li');
+    li.className = d.c ? 'done' : '';
+    li.innerHTML = `<input type="checkbox" ${d.c?'checked':''}><input class="nm" ${mEditing?'':'readonly'}>
+      <span class="dt">${d.c && d.d ? d.d.slice(5).replace('-','/') : ''}</span>
+      <input class="qty" type="number" inputmode="decimal" placeholder="qty" ${d.v?'disabled':''}>
+      <select>${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      <button class="del" aria-label="Remove">×</button>`;
+    const [cb, nm, dt, qty, sel, del] = li.children;
+    nm.value = it.name; qty.value = d.q || '';
+    if(!UNITS.includes(it.unit)) sel.insertAdjacentHTML('afterbegin', `<option selected>${it.unit}</option>`);
+    const entry = ()=> (mc[it.id] ||= {c:false, q:'', v:null, d:''});
+    const tickOn = ()=>{ const e = entry(); e.c = true; e.d = ymd(new Date()); };
+    cb.onchange = ()=>{
+      if(!cb.checked && !confirm(`Untick "${it.name}"?`)){ cb.checked = true; return; }
+      if(cb.checked) tickOn(); else Object.assign(entry(), {c:false, v:null, d:''});
+      save(); renderMonthly();
+    };
+    nm.onclick = ()=>{ if(!mEditing){ cb.checked=!cb.checked; cb.onchange(); } };
+    nm.onchange = ()=>{ const v = nm.value.trim(); if(v){ it.name=v; save(); } else nm.value = it.name; };
+    qty.oninput = ()=>{ entry().q = qty.value; save(); if(qty.value && !cb.checked){ tickOn(); save(); renderMonthly(); } };
+    sel.onchange = ()=>{ it.unit = sel.value; save(); };
+    del.onclick = ()=>{ if(confirm(`Remove "${it.name}"?`)){ state.mItems.splice(idx,1); save(); renderMonthly(); } };
+    ul.appendChild(li);
+  });
+  const n = state.mItems.filter(i=>mc[i.id]?.c).length, all = state.mItems.length;
+  $('mLbl').textContent = new Date(cur.y,cur.m,1).toLocaleString('en-US',{month:'short',year:'numeric'});
+  $('mCount').textContent = `${n}/${all} bought`;
+  $('mBar').style.width = all ? (n/all*100)+'%' : '0';
+  $('mStamp').hidden = !(all && n===all);
+  $('mSpent').textContent = money(sum(monthVisits()));
+  const nx = new Date(cur.y, cur.m+1, 1);
+  $('mResetLbl').textContent = `New list starts ${nx.toLocaleString('en-US',{month:'short'})} 1`;
+}
+$('mAddBtn').onclick = ()=>{
+  const v = $('mNewItem').value.trim(); if(!v) return;
+  state.mItems.push({id:uid(), name:v, unit:'pcs'}); save(); $('mNewItem').value=''; renderMonthly();
+  $('mItems').scrollTop = $('mItems').scrollHeight;
+};
+$('mNewItem').addEventListener('keydown', e=>{ if(e.key==='Enter') $('mAddBtn').click(); });
+$('mEditBtn').onclick = ()=>{ mEditing=!mEditing; $('mEditBtn').textContent = mEditing?'Done':'Edit'; renderMonthly(); };
+$('mAddVisit').onclick = ()=>openSheet();
+
+let sumYear = new Date().getFullYear();
+function renderSummary(){
+  const n = new Date(), names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const data = names.map((_,m)=>{ const p = `${sumYear}-${pad(m+1)}-`, vs = state.visits.filter(v=>v.date.startsWith(p)); return {total:sum(vs), count:vs.length}; });
+  const max = Math.max(1, ...data.map(d=>d.total)), yr = data.reduce((s,d)=>s+d.total,0);
+  const active = data.filter(d=>d.count).length;
+  $('yLbl').textContent = sumYear;
+  $('yTotal').textContent = money(yr);
+  $('yInfo').textContent = `${data.reduce((s,d)=>s+d.count,0)} visits` + (active ? ` · avg ${money(yr/active)}/month` : '');
+  $('mlist').innerHTML = '';
+  data.forEach((d,m)=>{
+    const future = sumYear>n.getFullYear() || (sumYear===n.getFullYear() && m>n.getMonth());
+    const li = document.createElement('li');
+    li.className = (sumYear===n.getFullYear() && m===n.getMonth() ? 'now ' : '') + (future ? 'future ' : '') + (d.total ? '' : 'zero');
+    li.innerHTML = `<span class="mn">${names[m]}</span><div class="bar"><div style="width:${d.total/max*100}%"></div></div>
+      <span class="amt">${money(d.total)}${d.count?`<small>${d.count} visit${d.count>1?'s':''}</small>`:''}</span>`;
+    li.onclick = ()=>{ cur = {y:sumYear, m, w:0}; render(); document.querySelector('.tab[data-tab=weekly]').click(); };
+    $('mlist').appendChild(li);
+  });
+}
+$('prevY').onclick = ()=>{ sumYear--; renderSummary(); };
+$('nextY').onclick = ()=>{ sumYear++; renderSummary(); };
+
+function render(){ renderWeeks(); renderReport(); renderItems(); renderTotal(); renderMonthly(); renderSummary(); }
+
+/* ---- visit sheet ---- */
+function openSheet(v){
+  openVisit = v || null;
+  const w = weeks()[cur.w], n = new Date();
+  const inWeek = n.getFullYear()===cur.y && n.getMonth()===cur.m && n.getDate()>=w.s && n.getDate()<=w.e;
+  $('sheetTitle').textContent = v ? 'Visit report' : 'New visit';
+  $('vDate').value = v ? v.date : mPrefix() + pad(inWeek ? n.getDate() : w.s);
+  $('vAmt').value = v ? v.amount : '';
+  $('vShop').value = v ? v.shop : '';
+  draftReceipt = v ? v.receipt : ''; showReceipt();
+  const list = v ? v.items : pending();
+  $('boughtLbl').textContent = v ? 'Items bought' : 'Items bought (ticked since last visit)';
+  $('bought').innerHTML = list.length ? list.map(()=>'<div><span></span><b></b></div>').join('') : '<div class="none">None ticked</div>';
+  list.forEach((i,k)=>{ const row = $('bought').children[k]; row.children[0].textContent = i.name; row.children[1].textContent = (i.qty?i.qty+' ':'')+i.unit; });
+  $('vDel').hidden = !v;
+  $('sheetBg').classList.add('open');
+}
+function showReceipt(){
+  $('rcptThumb').hidden = !draftReceipt; if(draftReceipt) $('rcptThumb').src = rsrc(draftReceipt);
+  $('rcptBtn').textContent = draftReceipt ? '📷 Replace receipt' : '📷 Add receipt';
+}
+const closeSheet = ()=> $('sheetBg').classList.remove('open');
+$('addVisit').onclick = ()=>openSheet();
+$('vCancel').onclick = closeSheet;
+$('sheetBg').onclick = e=>{ if(e.target.id==='sheetBg') closeSheet(); };
+$('vSave').onclick = async ()=>{
+  const date = $('vDate').value;
+  if(!date){ alert('Pick a date'); return; }
+  const id = openVisit ? openVisit.id : uid();
+  let receipt = draftReceipt;
+  if(token && receipt.startsWith('data:')){                 // put the photo in the repo instead of inside data.json
+    $('vSave').textContent = 'Uploading…';
+    try{ receipt = await uploadReceipt(id + '-' + Date.now().toString(36), receipt); }catch(e){ alert(e.message + ' — kept on this phone.'); }
+    $('vSave').textContent = 'Save';
+  }
+  const data = { date, amount:$('vAmt').value, shop:$('vShop').value.trim(), receipt };
+  if(openVisit) Object.assign(openVisit, data);
+  else{
+    const list = pending();
+    state.visits.push({ id, ...data, items: list.map(({name,qty,unit})=>({name,qty,unit})) });
+    list.forEach(x=>x.link.v = id);                        // items stay ticked, now linked to this visit
+  }
+  const [y,m,d] = date.split('-').map(Number); cur = { y, m:m-1 }; cur.w = weekIndexOf(d);
+  save(); closeSheet(); render();
+};
+$('vDel').onclick = ()=>{
+  if(!openVisit || !confirm('Delete this visit?')) return;
+  [state.checks, ...Object.values(state.mChecks)].forEach(g=>Object.values(g).forEach(c=>{ if(c.v===openVisit.id) c.v = null; }));
+  state.deleted.push(openVisit.id);
+  state.visits = state.visits.filter(v=>v!==openVisit); save(); closeSheet(); render();
+};
+$('vRcpt').onchange = e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = ()=>{
+    const k = Math.min(1, 1000/Math.max(img.width,img.height));
+    const c = document.createElement('canvas'); c.width = img.width*k; c.height = img.height*k;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    draftReceipt = c.toDataURL('image/jpeg',0.6); URL.revokeObjectURL(url); showReceipt(); e.target.value='';
+  };
+  img.src = url;
+};
+$('rcptThumb').onclick = ()=>{ $('viewImg').src = rsrc(draftReceipt); $('viewer').classList.add('open'); };
+$('viewer').onclick = ()=> $('viewer').classList.remove('open');
+
+/* ---- items ---- */
+$('addBtn').onclick = ()=>{
+  const v = $('newItem').value.trim(); if(!v) return;
+  state.items.push({id:uid(), name:v, unit:'pcs'}); updateDone(); save(); $('newItem').value=''; render();
+  $('items').scrollTop = $('items').scrollHeight;
+};
+$('newItem').addEventListener('keydown', e=>{ if(e.key==='Enter') $('addBtn').click(); });
+$('editBtn').onclick = ()=>{ editing=!editing; $('editBtn').textContent = editing?'Done':'Edit'; renderItems(); };
+
+/* ---- month + tabs ---- */
+$('prevM').onclick = ()=>{ cur.m--; if(cur.m<0){cur.m=11;cur.y--;} cur.w=0; render(); };
+$('nextM').onclick = ()=>{ cur.m++; if(cur.m>11){cur.m=0;cur.y++;} cur.w=0; render(); };
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active', p.id===t.dataset.tab));
+});
+
+/* check for the Monday reset when the app opens, comes back to the screen, and every minute */
+/* ---- GitHub key settings ---- */
+$('syncBtn').onclick = ()=>{ $('tokIn').value = token; $('setBg').classList.add('open'); };
+$('setClose').onclick = ()=> $('setBg').classList.remove('open');
+$('setBg').onclick = e=>{ if(e.target.id==='setBg') $('setBg').classList.remove('open'); };
+$('tokSave').onclick = ()=>{
+  token = $('tokIn').value.trim();
+  try{ token ? localStorage.setItem(TOKEN_KEY, token) : localStorage.removeItem(TOKEN_KEY); }catch(e){}
+  $('setBg').classList.remove('open'); pull();
+};
+$('syncNow').onclick = ()=> pull();
+
+/* keep the user's place when data refreshes */
+function goKeep(){ if(!cur) goToToday(); }
+
+/* start: show what's saved on this phone, then fetch the latest from GitHub */
+checkReset(); goToToday(); render(); pull();
+const tick = ()=>{ if(checkReset()){ save(); goToToday(); render(); } else renderWeeks(); };
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden){ tick(); pull(); } });
+setInterval(tick, 60000);
+</script>
+</body>
+</html>

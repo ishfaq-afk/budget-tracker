@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "id": "jwtuah3",
+   "name": "Cilantro",
+   "unit": "bunch"
+  },
+  {
+   "id": "le5fdqw",
+   "name": "Bell pepper",
+   "unit": "pcs"
+  },
+  {
+   "id": "yjhol0t",
+   "name": "Mushroom",
+   "unit": "pack"
+  },
+  {
+   "id": "5npd0v8",
+   "name": "Onion",
+   "unit": "lbs"
+  },
+  {
+   "id": "cxr3dyk",
+   "name": "Chili",
+   "unit": "oz"
+  },
+  {
+   "id": "4uzahmd",
+   "name": "Tomatoes",
+   "unit": "lbs"
+  },
+  {
+   "id": "6k0zrhx",
+   "name": "Cauliflower",
+   "unit": "pcs"
+  },
+  {
+   "id": "ikkpwhy",
+   "name": "লাউ",
+   "unit": "pcs"
+  },
+  {
+   "id": "yzzj4s1",
+   "name": "ঝিঙা",
+   "unit": "lbs"
+  },
+  {
+   "id": "rljdgq4",
+   "name": "কলা",
+   "unit": "pcs"
+  },
+  {
+   "id": "lb01nsg",
+   "name": "শসা",
+   "unit": "pcs"
+  }
+ ],
+ "itemsT": 1796159053549,
+ "mItems": [
+  {
+   "id": "sst9f7i",
+   "name": "গুঁড়া মরিচ",
+   "unit": "pack"
+  },
+  {
+   "id": "7fqd6ew",
+   "name": "চাল",
+   "unit": "bag"
+  },
+  {
+   "id": "f4ghm14",
+   "name": "মসুর ডাল",
+   "unit": "lbs"
+  },
+  {
+   "id": "p8to18d",
+   "name": "রুই মাছ",
+   "unit": "pcs"
+  },
+  {
+   "id": "947u3ol",
+   "name": "দুধ",
+   "unit": "gal"
+  },
+  {
+   "id": "9ygi847",
+   "name": "চা পাতা",
+   "unit": "pack"
+  },
+  {
+   "id": "rpov0c3",
+   "name": "মুগ ডাল",
+   "unit": "lbs"
+  },
+  {
+   "id": "nk92asa",
+   "name": "ডিম",
+   "unit": "dozen"
+  },
+  {
+   "id": "kxkj1vj",
+   "name": "আলু",
+   "unit": "lbs"
+  },
+  {
+   "id": "wjxa4xt",
+   "name": "রসুন",
+   "unit": "lbs"
+  },
+  {
+   "id": "jqtqysg",
+   "name": "আদা",
+   "unit": "lbs"
+  }
+ ],
+ "mItemsT": 1796159053549,
+ "checks": {},
+ "mChecks": {},
+ "period": "2026-11-30",
+ "done": {},
+ "visits": [],
+ "deleted": []
+}
