@@ -34,7 +34,7 @@
   .link{border:0;background:none;color:var(--accent);font-weight:700;font-size:13px;padding:0}
   .lacts{display:flex;gap:14px;align-items:center}
   a.link{text-decoration:none;text-transform:none;letter-spacing:0}
-  a.inbox{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;text-transform:none;letter-spacing:0;
+  .inbox{border:0;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;text-transform:none;letter-spacing:0;
            font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:999px;box-shadow:0 1px 3px rgba(47,125,91,.35)}
   .label:has(a.inbox){margin-bottom:8px}
   .lacts, .lacts *{white-space:nowrap}
@@ -108,6 +108,9 @@
   .sync{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#b9b6ae;position:relative}
   .sync::after{content:"";position:absolute;inset:-10px}
   .sync.ok{background:#1f9d55}.sync.busy{background:#e0a800}.sync.error{background:var(--red)}.sync.local{background:#7aa7d6}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1d1f;color:#fff;
+         padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30;display:none;max-width:90%;text-align:center}
+  .toast.show{display:block}
   .smsg{font-size:13px;color:var(--muted);margin:0 0 10px}
 
   /* summary */
@@ -183,7 +186,7 @@
 <main>
   <section id="weekly" class="panel active">
     <div class="card">
-      <p class="label">Market visits <span class="lacts"><a class="inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send receipts here</span></a><button class="link" id="addVisit">+ Add visit</button></span></p>
+      <p class="label">Market visits <span class="lacts"><button class="inbox" data-send><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Send receipts</span></button><button class="link" id="addVisit">+ Add visit</button></span></p>
       <div class="weeks" id="weeks"></div>
       <div class="wsum" id="wsum"></div>
       <ul class="report" id="report"></ul>
@@ -207,7 +210,7 @@
 
   <section id="monthly" class="panel">
     <div class="card mcard">
-      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly<span id="mLbl" hidden></span></span><span class="lacts"><a class="inbox" href="https://github.com/ishfaq-afk/budget-tracker/upload/main/inbox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send receipts here</span></a><button class="link" id="mAddVisit">+ Add visit</button></span></p>
+      <p class="label"><span style="font-weight:700;text-transform:uppercase;letter-spacing:.04em">Monthly<span id="mLbl" hidden></span></span><span class="lacts"><button class="inbox" data-send><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Send receipts</span></button><button class="link" id="mAddVisit">+ Add visit</button></span></p>
       <div class="prog"><div id="mBar"></div></div>
       <div class="msum"><span id="mCount"></span><span>Spent this month <b id="mSpent"></b></span></div>
       <div class="mstamp" id="mStamp" hidden>DONE</div>
@@ -295,6 +298,8 @@
     </div>
   </div>
 </div>
+<input type="file" id="sendIn" accept="image/*" multiple hidden>
+<div class="toast" id="toast"></div>
 <div class="viewer" id="viewer"><img id="viewImg" alt="Receipt"></div>
 
 <script>
@@ -710,6 +715,37 @@ $('tokSave').onclick = ()=>{
   $('setBg').classList.remove('open'); pull();
 };
 $('syncNow').onclick = ()=> pull();
+
+
+/* ---- camera button: send receipt photos to the repo's inbox ---- */
+function toast(msg, ms=2500){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); if(ms) t._h = setTimeout(()=>t.classList.remove('show'), ms); }
+function shrink(file, max=1600, q=0.8){
+  return new Promise((res, rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = ()=>{ const k = Math.min(1, max/Math.max(img.width,img.height)), c = document.createElement('canvas');
+      c.width = img.width*k; c.height = img.height*k; c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = rej; img.src = url;
+  });
+}
+document.querySelectorAll('[data-send]').forEach(b=>b.onclick = ()=>{
+  if(!token){ $('tokIn').value = ''; $('syncMsg').textContent = 'To send receipts from this phone, add the GitHub key once.'; $('setBg').classList.add('open'); return; }
+  $('sendIn').click();
+});
+$('sendIn').onchange = async e=>{
+  const files = [...e.target.files]; e.target.value = ''; if(!files.length) return;
+  let ok = 0;
+  for(const [i,f] of files.entries()){
+    toast(`Sending ${i+1} of ${files.length}…`, 0);
+    try{
+      const data = await shrink(f), n = new Date();
+      const name = `inbox/${ymd(n)}_${pad(n.getHours())}${pad(n.getMinutes())}${pad(n.getSeconds())}_${uid()}.jpg`;
+      const r = await api(name, {method:'PUT', body: JSON.stringify({message:'Receipt photo', content:data.split(',')[1], branch:GH.branch})});
+      if(r.ok) ok++; else if(r.status===401 || r.status===403) throw new Error('GitHub key not accepted');
+    }catch(err){ toast(err.message || 'Could not send', 4000); return; }
+  }
+  toast(ok===files.length ? `✓ ${ok} receipt${ok>1?'s':''} sent — tell Claude "check inbox"` : `Sent ${ok} of ${files.length}`, 4000);
+};
 
 /* keep the user's place when data refreshes */
 function goKeep(){ if(!cur) goToToday(); }
