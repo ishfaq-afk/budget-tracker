@@ -2,12 +2,15 @@
 """Add one market visit to data.json (used by Claude after reading a receipt).
 
 Usage:
-  python3 tools/add_visit.py --date 2026-12-03 --shop "Walmart" --amount 23.45 \
+  python3 tools/add_visit.py --date 2026-12-03 --shop "Walmart" --total 23.45 \
       --receipt /path/to/blurred.jpg \
-      --items '[{"name":"Onion","qty":"3","unit":"lbs"},{"name":"Greek yogurt","qty":"1","unit":"pcs"}]'
+      --items '[{"name":"Onion","qty":"3","unit":"lbs","price":2.97},{"name":"Greek yogurt","qty":"1","unit":"pcs","price":4.99}]'
 
-Item names that match the Weekly or Monthly list (case-insensitive) get ticked
-and linked to the visit; other items are only recorded in the visit report.
+Rules (agreed with the owner):
+- Item names must be the English names used on the Weekly / Monthly lists.
+- Items on a list get ticked and linked to the visit.
+- Items NOT on either list are someone else's (friends pay back later): they are left
+  out of the visit and their price (plus any tax given as "tax") is subtracted from the total.
 """
 import argparse, json, random, string, time, datetime, shutil, os, sys
 
@@ -22,7 +25,7 @@ def period_key(now):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', required=True); ap.add_argument('--shop', required=True)
-    ap.add_argument('--amount', required=True); ap.add_argument('--receipt')
+    ap.add_argument('--total', required=True, help='receipt total'); ap.add_argument('--receipt')
     ap.add_argument('--items', default='[]'); ap.add_argument('--now', help='local time override, ISO')
     a = ap.parse_args()
     now = datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now()
@@ -44,27 +47,35 @@ def main():
         receipt = f'receipts/{a.date}-{vid}.jpg'
         shutil.copy(a.receipt, os.path.join(ROOT, receipt))
 
-    items = json.loads(a.items)
-    d['visits'].append({'id': vid, 'date': a.date, 'shop': a.shop, 'amount': f'{float(a.amount):.2f}',
-                        'receipt': receipt, 'items': items, 't': t})
-
     weekly = {i['name'].strip().lower(): i for i in d['items']}
     monthly = {i['name'].strip().lower(): i for i in d['mItems']}
-    in_week = a.date >= pk
-    ticked, extra = [], []
-    for it in items:
+    mine, excluded = [], []
+    for it in json.loads(a.items):
         k = it['name'].strip().lower()
-        if k in weekly and in_week:
-            d['checks'][weekly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 't': t}; ticked.append(it['name'])
-        elif k in monthly:
-            mk = a.date[:7]
-            d['mChecks'].setdefault(mk, {})[monthly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 'd': a.date, 't': t}
-            ticked.append(it['name'])
+        if k in weekly or k in monthly:
+            name = (weekly.get(k) or monthly.get(k))['name']          # use the list's spelling
+            mine.append({**it, 'name': name})
         else:
-            extra.append(it['name'])
+            excluded.append({'name': it['name'], 'price': round(float(it.get('price', 0)) + float(it.get('tax', 0)), 2)})
+    if any(not e['price'] for e in excluded):
+        sys.exit('Excluded item without a price: ' + ', '.join(e['name'] for e in excluded if not e['price']))
+    total = float(a.total)
+    amount = round(total - sum(e['price'] for e in excluded), 2)
+
+    d['visits'].append({'id': vid, 'date': a.date, 'shop': a.shop, 'amount': f'{amount:.2f}', 'receipt': receipt,
+                        'items': mine, 'receiptTotal': f'{total:.2f}', 'excluded': excluded, 't': t})
+
+    in_week = a.date >= pk
+    for it in mine:
+        k = it['name'].lower()
+        if k in weekly and in_week:
+            d['checks'][weekly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 't': t}
+        elif k in monthly:
+            d['mChecks'].setdefault(a.date[:7], {})[monthly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 'd': a.date, 't': t}
 
     json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(json.dumps({'visit': vid, 'receipt': receipt, 'ticked': ticked, 'visit_only': extra}, ensure_ascii=False))
+    print(json.dumps({'visit': vid, 'amount': f'{amount:.2f}', 'receipt_total': f'{total:.2f}',
+                      'mine': [i['name'] for i in mine], 'excluded': excluded}, ensure_ascii=False))
 
 if __name__ == '__main__':
     main()

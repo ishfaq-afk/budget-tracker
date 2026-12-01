@@ -37,22 +37,22 @@
   },
   {
    "id": "ikkpwhy",
-   "name": "লাউ",
+   "name": "Bottle gourd",
    "unit": "pcs"
   },
   {
    "id": "yzzj4s1",
-   "name": "ঝিঙা",
+   "name": "Ridge gourd",
    "unit": "lbs"
   },
   {
    "id": "rljdgq4",
-   "name": "কলা",
+   "name": "Banana",
    "unit": "pcs"
   },
   {
    "id": "lb01nsg",
-   "name": "শসা",
+   "name": "Cucumber",
    "unit": "pcs"
   }
  ],
@@ -60,57 +60,57 @@
  "mItems": [
   {
    "id": "sst9f7i",
-   "name": "গুঁড়া মরিচ",
+   "name": "Chili powder",
    "unit": "pack"
   },
   {
    "id": "7fqd6ew",
-   "name": "চাল",
+   "name": "Rice",
    "unit": "bag"
   },
   {
    "id": "f4ghm14",
-   "name": "মসুর ডাল",
+   "name": "Red lentils",
    "unit": "lbs"
   },
   {
    "id": "p8to18d",
-   "name": "রুই মাছ",
+   "name": "Rui fish",
    "unit": "pcs"
   },
   {
    "id": "947u3ol",
-   "name": "দুধ",
+   "name": "Milk",
    "unit": "gal"
   },
   {
    "id": "9ygi847",
-   "name": "চা পাতা",
+   "name": "Tea leaves",
    "unit": "pack"
   },
   {
    "id": "rpov0c3",
-   "name": "মুগ ডাল",
+   "name": "Mung dal",
    "unit": "lbs"
   },
   {
    "id": "nk92asa",
-   "name": "ডিম",
+   "name": "Eggs",
    "unit": "dozen"
   },
   {
    "id": "kxkj1vj",
-   "name": "আলু",
+   "name": "Potatoes",
    "unit": "lbs"
   },
   {
    "id": "wjxa4xt",
-   "name": "রসুন",
+   "name": "Garlic",
    "unit": "lbs"
   },
   {
    "id": "jqtqysg",
-   "name": "আদা",
+   "name": "Ginger",
    "unit": "lbs"
   }
  ],

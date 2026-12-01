@@ -298,7 +298,8 @@
    period: 'YYYY-MM-DD' Monday whose 8 AM started the current list
    done:   {'YYYY-MM-DD' (Monday): true}  -> weeks where every item got ticked
    mItems / mChecks: monthly list, mChecks keyed by 'YYYY-MM' ({c,q,v,d: date bought,t})
-   visits: [{id, date:'YYYY-MM-DD', shop, amount, receipt: 'receipts/x.jpg', items:[{name,qty,unit}], t}]
+   visits: [{id, date:'YYYY-MM-DD', shop, amount (my share), receipt: 'receipts/x.jpg', items:[{name,qty,unit,price}],
+             receiptTotal, excluded:[{name,price}] (items not on my lists — not counted), t}]
    deleted: [visitIds removed] */
 const GH = { owner:'ishfaq-afk', repo:'budget-tracker', branch:'main' };
 const RAW = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/`;
@@ -306,9 +307,9 @@ const KEY = 'budget-tracker-v7', TOKEN_KEY = 'budget-tracker-gh-token';
 const RESET_HOUR = 8;                       // list resets Monday 8 AM
 const UNITS = ['pcs','lbs','oz','kg','g','bunch','dozen','pack','bag','box','gal','L'];
 const DEFAULT_ITEMS = [['Cilantro','bunch'],['Bell pepper','pcs'],['Mushroom','pack'],['Onion','lbs'],['Chili','oz'],
-  ['Tomatoes','lbs'],['Cauliflower','pcs'],['লাউ','pcs'],['ঝিঙা','lbs'],['কলা','pcs'],['শসা','pcs']];
-const DEFAULT_MONTHLY = [['গুঁড়া মরিচ','pack'],['চাল','bag'],['মসুর ডাল','lbs'],['রুই মাছ','pcs'],['দুধ','gal'],['চা পাতা','pack'],
-  ['মুগ ডাল','lbs'],['ডিম','dozen'],['আলু','lbs'],['রসুন','lbs'],['আদা','lbs']];
+  ['Tomatoes','lbs'],['Cauliflower','pcs'],['Bottle gourd','pcs'],['Ridge gourd','lbs'],['Banana','pcs'],['Cucumber','pcs']];
+const DEFAULT_MONTHLY = [['Chili powder','pack'],['Rice','bag'],['Red lentils','lbs'],['Rui fish','pcs'],['Milk','gal'],['Tea leaves','pack'],
+  ['Mung dal','lbs'],['Eggs','dozen'],['Potatoes','lbs'],['Garlic','lbs'],['Ginger','lbs']];
 
 const uid = () => Math.random().toString(36).slice(2,9);
 const pad = n => String(n).padStart(2,'0');
@@ -618,6 +619,12 @@ function openSheet(v){
   $('boughtLbl').textContent = v ? 'Items bought' : 'Items bought (ticked since last visit)';
   $('bought').innerHTML = list.length ? list.map(()=>'<div><span></span><b></b></div>').join('') : '<div class="none">None ticked</div>';
   list.forEach((i,k)=>{ const row = $('bought').children[k]; row.children[0].textContent = i.name; row.children[1].textContent = (i.qty?i.qty+' ':'')+i.unit; });
+  if(v && v.excluded && v.excluded.length){
+    const ex = document.createElement('div'); ex.className = 'none';
+    ex.textContent = `Excluded (not mine): ${v.excluded.map(e=>e.name).join(', ')} — ${money(v.excluded.reduce((s,e)=>s+(+e.price||0),0))}` +
+                     (v.receiptTotal ? ` · receipt total ${money(+v.receiptTotal)}` : '');
+    $('bought').appendChild(ex);
+  }
   $('vDel').hidden = !v;
   $('sheetBg').classList.add('open');
 }
