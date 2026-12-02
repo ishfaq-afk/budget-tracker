@@ -183,5 +183,14 @@
  "deleted": [
   "2isp5bl"
  ],
- "settlements": []
+ "settlements": [
+  {
+   "id": "bbmz123",
+   "date": "2026-12-01",
+   "from": "nahin",
+   "to": "amin",
+   "amount": 5.2,
+   "t": 1796177673747
+  }
+ ]
 }
