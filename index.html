@@ -110,6 +110,12 @@
   .seg button.on[data-p=nahin]{color:#2563c9}.seg button.on[data-p=amin]{color:#c26a12}
   .pb{font-size:11px;font-weight:800;border-radius:5px;padding:1px 5px;min-width:22px;text-align:center}
   .pb.nahin{background:#e3ecfb;color:#2563c9}.pb.amin{background:#fbecdc;color:#c26a12}.pb.split{background:#eceae5;color:#6b6b6f}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .whobtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .whobtns button{height:54px;border:0;border-radius:12px;font-size:17px;font-weight:800;color:#fff}
+  .whobtns [data-p=nahin]{background:#2563c9}.whobtns [data-p=amin]{background:#c26a12}
+  .me{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px}
+  .me.nahin{background:#e3ecfb;color:#2563c9}.me.amin{background:#fbecdc;color:#c26a12}
   /* balance ribbon */
   .ribbon{flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:9px 12px;border-radius:12px;
           background:linear-gradient(90deg,#1f9d55,#2f7d5b);color:#fff;font-size:14.5px;font-weight:700;border:0;text-align:left;width:calc(100% - 24px)}
@@ -190,7 +196,7 @@
 <body>
 <header>
   <div class="top">
-    <h1>Budget Tracker <button class="sync local" id="syncBtn" aria-label="Sync settings"></button></h1>
+    <h1>Budget Tracker <button class="sync local" id="syncBtn" aria-label="Sync settings"></button><span class="me" id="meTag" hidden></span></h1>
     <div class="month"><button id="prevM" aria-label="Previous month">‹</button><span id="monthLbl"></span><button id="nextM" aria-label="Next month">›</button></div>
   </div>
   <nav class="tabs">
@@ -306,6 +312,13 @@
     </div>
   </div>
 </div>
+<div class="sheet-bg" id="whoBg">
+  <div class="sheet">
+    <h3>Whose phone is this?</h3>
+    <p class="smsg">Asked only once. Receipts sent from this phone will be labeled with your name.</p>
+    <div class="whobtns"><button data-p="nahin">I'm Nahin</button><button data-p="amin">I'm Amin</button></div>
+  </div>
+</div>
 <div class="sheet-bg" id="settleBg">
   <div class="sheet">
     <h3>Settle up</h3>
@@ -322,6 +335,9 @@
   <div class="sheet">
     <h3>Sync</h3>
     <p class="smsg" id="syncMsg"></p>
+    <div class="f" style="margin-bottom:10px"><span>This phone belongs to</span>
+      <div class="seg two" id="meSeg"><button type="button" data-p="nahin">Nahin</button><button type="button" data-p="amin">Amin</button></div>
+    </div>
     <label class="f"><span>GitHub key (only needed for this phone to save its own changes)</span>
       <input type="password" id="tokIn" placeholder="github_pat_…" autocomplete="off"></label>
     <p class="snote">The key is stored only in this phone's browser, never in the repo.</p>
@@ -807,8 +823,18 @@ function shrink(file, max=1600, q=0.8){
     img.onerror = rej; img.src = url;
   });
 }
+/* whose phone: stored only on this phone, used to label receipts */
+const ME_KEY = 'budget-tracker-me', NAMES = {nahin:'Nahin', amin:'Amin'};
+let me = ''; try{ me = localStorage.getItem(ME_KEY) || ''; }catch(e){}
+function setMe(p){ me = p; try{ localStorage.setItem(ME_KEY, p); }catch(e){}
+  $('meTag').hidden = !p; $('meTag').className = 'me ' + p; $('meTag').textContent = NAMES[p] || '';
+  [...$('meSeg').children].forEach(b=>b.classList.toggle('on', b.dataset.p===p)); }
+setMe(me);
+[...$('meSeg').children].forEach(b=>b.onclick = ()=>setMe(b.dataset.p));
+[...document.querySelectorAll('.whobtns button')].forEach(b=>b.onclick = ()=>{ setMe(b.dataset.p); $('whoBg').classList.remove('open'); $('sendIn').click(); });
 document.querySelectorAll('[data-send]').forEach(b=>b.onclick = ()=>{
   if(!token){ $('tokIn').value = ''; $('syncMsg').textContent = 'To send receipts from this phone, add the GitHub key once.'; $('setBg').classList.add('open'); return; }
+  if(!me){ $('whoBg').classList.add('open'); return; }
   $('sendIn').click();
 });
 $('sendIn').onchange = async e=>{
@@ -818,12 +844,12 @@ $('sendIn').onchange = async e=>{
     toast(`Sending ${i+1} of ${files.length}…`, 0);
     try{
       const data = await shrink(f), n = new Date();
-      const name = `inbox/${ymd(n)}_${pad(n.getHours())}${pad(n.getMinutes())}${pad(n.getSeconds())}_${uid()}.jpg`;
-      const r = await api(name, {method:'PUT', body: JSON.stringify({message:'Receipt photo', content:data.split(',')[1], branch:GH.branch})});
+      const name = `inbox/${ymd(n)}_${pad(n.getHours())}${pad(n.getMinutes())}${pad(n.getSeconds())}_${me}_${uid()}.jpg`;
+      const r = await api(name, {method:'PUT', body: JSON.stringify({message:`Receipt photo from ${NAMES[me]}`, content:data.split(',')[1], branch:GH.branch})});
       if(r.ok) ok++; else if(r.status===401 || r.status===403) throw new Error('GitHub key not accepted');
     }catch(err){ toast(err.message || 'Could not send', 4000); return; }
   }
-  toast(ok===files.length ? `✓ ${ok} receipt${ok>1?'s':''} sent — tell Claude "check inbox"` : `Sent ${ok} of ${files.length}`, 4000);
+  toast(ok===files.length ? `✓ ${ok} receipt${ok>1?'s':''} sent by ${NAMES[me]} — tell Claude "check inbox"` : `Sent ${ok} of ${files.length}`, 4000);
 };
 
 /* keep the user's place when data refreshes */
