@@ -3,12 +3,13 @@
 
 Usage:
   python3 tools/add_visit.py --date 2026-12-03 --shop "Walmart" --total 23.45 \
-      --receipt /path/to/blurred.jpg \
+      --paid nahin --receipt /path/to/blurred.jpg \
       --items '[{"name":"Onion","qty":"3","unit":"lbs","price":2.97},{"name":"Greek yogurt","qty":"1","unit":"pcs","price":4.99}]'
 
 Rules (agreed with the owner):
 - Item names must be the English names used on the Weekly / Monthly lists.
 - Items on a list get ticked and linked to the visit.
+- --paid is who paid: nahin, amin or split (50-50). Ask the owner if not told.
 - Items NOT on either list are someone else's (friends pay back later): they are left
   out of the visit and their price (plus any tax given as "tax") is subtracted from the total.
 """
@@ -25,7 +26,8 @@ def period_key(now):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', required=True); ap.add_argument('--shop', required=True)
-    ap.add_argument('--total', required=True, help='receipt total'); ap.add_argument('--receipt')
+    ap.add_argument('--total', required=True, help='receipt total')
+    ap.add_argument('--paid', required=True, choices=['nahin','amin','split'], help='who paid'); ap.add_argument('--receipt')
     ap.add_argument('--items', default='[]'); ap.add_argument('--now', help='local time override, ISO')
     a = ap.parse_args()
     now = datetime.datetime.fromisoformat(a.now) if a.now else datetime.datetime.now()
@@ -62,7 +64,7 @@ def main():
     total = float(a.total)
     amount = round(total - sum(e['price'] for e in excluded), 2)
 
-    d['visits'].append({'id': vid, 'date': a.date, 'shop': a.shop, 'amount': f'{amount:.2f}', 'receipt': receipt,
+    d['visits'].append({'id': vid, 'date': a.date, 'shop': a.shop, 'amount': f'{amount:.2f}', 'receipt': receipt, 'paidBy': a.paid,
                         'items': mine, 'receiptTotal': f'{total:.2f}', 'excluded': excluded, 't': t})
 
     in_week = a.date >= pk
@@ -74,7 +76,7 @@ def main():
             d['mChecks'].setdefault(a.date[:7], {})[monthly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 'd': a.date, 't': t}
 
     json.dump(d, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(json.dumps({'visit': vid, 'amount': f'{amount:.2f}', 'receipt_total': f'{total:.2f}',
+    print(json.dumps({'visit': vid, 'paid_by': a.paid, 'amount': f'{amount:.2f}', 'receipt_total': f'{total:.2f}',
                       'mine': [i['name'] for i in mine], 'excluded': excluded}, ensure_ascii=False))
 
 if __name__ == '__main__':

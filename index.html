@@ -54,7 +54,7 @@
               font-size:11px;font-weight:900;letter-spacing:.08em;padding:1px 5px;border-radius:5px}
 
   /* report */
-  .report{list-style:none;margin:8px 0 0;padding:0;max-height:max(100px, calc(100dvh - 745px));overflow-y:auto;
+  .report{list-style:none;margin:8px 0 0;padding:0;max-height:max(100px, calc(100dvh - 780px));overflow-y:auto;
           -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
   .report.fit{-webkit-mask-image:none;mask-image:none}
   .wsum{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
@@ -71,7 +71,7 @@
   /* items */
   .items{flex:1;min-height:0;display:flex;flex-direction:column}
   .items ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0}
-  .items li{display:flex;align-items:center;gap:6px;height:29px;border-bottom:1px solid var(--line)}
+  .items li{display:flex;align-items:center;gap:6px;height:28px;border-bottom:1px solid var(--line)}
   .items li:last-child{border-bottom:0}
   .items li input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
   .items .nm{flex:1;min-width:0;font-size:15px;border:0;background:none;padding:3px 2px;text-overflow:ellipsis}
@@ -102,6 +102,24 @@
   .mstamp{position:absolute;right:14px;top:30px;transform:rotate(-14deg);border:2.5px solid #1f9d55;color:#1f9d55;
           font-weight:900;font-size:16px;letter-spacing:.1em;padding:2px 10px;border-radius:7px;background:rgba(255,255,255,.85)}
   .items .dt{width:36px;font-size:11px;color:var(--muted);text-align:center;flex:none}
+
+  /* who paid */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e9e7e2;border-radius:9px;padding:3px}
+  .seg button{border:0;background:none;height:34px;border-radius:7px;font-size:15px;font-weight:700;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .seg button.on[data-p=nahin]{color:#2563c9}.seg button.on[data-p=amin]{color:#c26a12}
+  .pb{font-size:11px;font-weight:800;border-radius:5px;padding:1px 5px;min-width:22px;text-align:center}
+  .pb.nahin{background:#e3ecfb;color:#2563c9}.pb.amin{background:#fbecdc;color:#c26a12}.pb.split{background:#eceae5;color:#6b6b6f}
+  /* balance ribbon */
+  .ribbon{flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:9px 12px;border-radius:12px;
+          background:linear-gradient(90deg,#1f9d55,#2f7d5b);color:#fff;font-size:14.5px;font-weight:700;border:0;text-align:left;width:calc(100% - 24px)}
+  .ribbon .rt{flex:1}
+  .ribbon .rt small{display:block;font-size:11px;font-weight:500;opacity:.85}
+  .ribbon .go{background:rgba(255,255,255,.22);border-radius:8px;padding:5px 10px;font-size:13px}
+  .ribbon.zero{background:#e9e7e2;color:var(--muted)}
+  .ribbon.zero .go{display:none}
+  .hist{font-size:13px;color:var(--muted);margin-top:10px;max-height:120px;overflow-y:auto}
+  .hist div{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--line)}
 
   /* sync dot */
   .top h1{display:flex;align-items:center;gap:6px}
@@ -261,6 +279,7 @@
     </div>
   </section>
 </main>
+<button class="ribbon zero" id="ribbon"><span class="rt" id="ribTxt">All settled</span><span class="go">Settle up</span></button>
 
 <div class="sheet-bg" id="sheetBg">
   <div class="sheet">
@@ -270,6 +289,9 @@
       <label class="f"><span>Amount ($)</span><input type="number" inputmode="decimal" id="vAmt" placeholder="0.00"></label>
     </div>
     <label class="f" style="margin-top:8px"><span>Shop name</span><input type="text" id="vShop" placeholder="e.g. Walmart"></label>
+    <div class="f" style="margin-top:8px"><span>Who paid?</span>
+      <div class="seg" id="vPaid"><button type="button" data-p="nahin">Nahin</button><button type="button" data-p="amin">Amin</button><button type="button" data-p="split">50-50</button></div>
+    </div>
     <div class="rc">
       <label for="vRcpt" id="rcptBtn">📷 Add receipt</label>
       <input type="file" id="vRcpt" accept="image/*" hidden>
@@ -282,6 +304,18 @@
       <button class="cancel" id="vCancel">Cancel</button>
       <button class="save" id="vSave">Save</button>
     </div>
+  </div>
+</div>
+<div class="sheet-bg" id="settleBg">
+  <div class="sheet">
+    <h3>Settle up</h3>
+    <p class="smsg" id="settleMsg"></p>
+    <label class="f"><span>Date paid back</span><input type="date" id="sDate"></label>
+    <div class="acts">
+      <button class="cancel" id="sClose">Close</button>
+      <button class="save" id="sSave">Mark as settled</button>
+    </div>
+    <div class="hist" id="sHist"></div>
   </div>
 </div>
 <div class="sheet-bg" id="setBg">
@@ -337,7 +371,7 @@ const rsrc = r => !r ? '' : r.startsWith('data:') || r.startsWith('http') ? r : 
 function freshState(){
   return { items: DEFAULT_ITEMS.map(([name,unit])=>({id:uid(),name,unit})), itemsT:0,
            mItems: DEFAULT_MONTHLY.map(([name,unit])=>({id:uid(),name,unit})), mItemsT:0,
-           checks:{}, mChecks:{}, period: periodKey(), done:{}, visits:[], deleted:[] };
+           checks:{}, mChecks:{}, period: periodKey(), done:{}, visits:[], settlements:[], deleted:[] };
 }
 function normalize(s){ const f = freshState(); for(const k in f) if(s[k]===undefined) s[k] = f[k]; return s; }
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.items) return normalize(s); }catch(e){} return freshState(); }
@@ -348,6 +382,7 @@ function walk(fn){
   Object.entries(state.checks).forEach(([id,o])=>fn('c:'+id,o));
   Object.entries(state.mChecks).forEach(([m,g])=>Object.entries(g).forEach(([id,o])=>fn(`m:${m}:${id}`,o)));
   state.visits.forEach(v=>fn('v:'+v.id,v));
+  state.settlements.forEach(x=>fn('s:'+x.id,x));
 }
 const body = o => { const {t, ...r} = o; return JSON.stringify(r); };
 function takeSnap(){ snap = {items:JSON.stringify(state.items), mItems:JSON.stringify(state.mItems)}; walk((k,o)=>snap[k]=body(o)); }
@@ -363,6 +398,9 @@ function merge(L, R){
   const vm = {}; L.visits.forEach(v=>vm[v.id]=v);
   (R.visits||[]).forEach(v=>{ if(!vm[v.id] || (v.t||0) > (vm[v.id].t||0)) vm[v.id] = v; });
   o.visits = Object.values(vm).filter(v=>!o.deleted.includes(v.id));
+  const sm = {}; (L.settlements||[]).forEach(x=>sm[x.id]=x);
+  (R.settlements||[]).forEach(x=>{ if(!sm[x.id] || (x.t||0) > (sm[x.id].t||0)) sm[x.id] = x; });
+  o.settlements = Object.values(sm).filter(x=>!o.deleted.includes(x.id));
   if((R.itemsT||0) > (L.itemsT||0)){ o.items = R.items; o.itemsT = R.itemsT; }
   if((R.mItemsT||0) > (L.mItemsT||0)){ o.mItems = R.mItems; o.mItemsT = R.mItemsT; }
   if((R.period||'') > (L.period||'')){ o.period = R.period; o.checks = R.checks||{}; }
@@ -486,7 +524,7 @@ function renderReport(){
   vs.forEach(v=>{
     const li = document.createElement('li');
     li.innerHTML = `<span class="d">${v.date.slice(5).replace('-','/')}</span><span class="s"></span>
-      <span class="n">${v.items.length} items</span><span class="a">${money(parseFloat(v.amount)||0)}</span>` +
+      <span class="pb ${v.paidBy||'split'}">${{nahin:'N',amin:'A'}[v.paidBy]||'½'}</span><span class="a">${money(parseFloat(v.amount)||0)}</span>` +
       (v.receipt ? `<img src="${rsrc(v.receipt)}" alt="">` : '<span class="noimg"></span>');
     li.querySelector('.s').textContent = v.shop || '—';
     li.onclick = ()=>openSheet(v);
@@ -614,7 +652,46 @@ function renderSummary(){
 $('prevY').onclick = ()=>{ sumYear--; renderSummary(); };
 $('nextY').onclick = ()=>{ sumYear++; renderSummary(); };
 
-function render(){ renderWeeks(); renderReport(); renderItems(); renderTotal(); renderMonthly(); renderSummary(); }
+/* ---- who paid + balance ---- */
+const PEOPLE = {nahin:'Nahin', amin:'Amin'};
+let draftPaid = '';
+function setPaid(p){ draftPaid = p; [...$('vPaid').children].forEach(b=>b.classList.toggle('on', b.dataset.p===p)); }
+[...$('vPaid').children].forEach(b=>b.onclick = ()=>setPaid(b.dataset.p));
+/* each visit is shared half-half: if one person paid, the other owes half.
+   bal > 0 → Amin owes Nahin; bal < 0 → Nahin owes Amin. Settlements bring it back to 0. */
+function balance(){
+  let b = 0;
+  state.visits.forEach(v=>{ const a = parseFloat(v.amount)||0; if(v.paidBy==='nahin') b += a/2; else if(v.paidBy==='amin') b -= a/2; });
+  state.settlements.forEach(x=>{ b += x.to==='nahin' ? -x.amount : x.amount; });
+  return Math.round(b*100)/100;
+}
+function renderBalance(){
+  const b = balance(), r = $('ribbon');
+  if(Math.abs(b) < 0.01){ r.className = 'ribbon zero'; $('ribTxt').innerHTML = 'All settled ✓<small>Nobody owes anything</small>'; return; }
+  const to = b > 0 ? 'nahin' : 'amin', from = b > 0 ? 'amin' : 'nahin';
+  r.className = 'ribbon';
+  $('ribTxt').innerHTML = `${PEOPLE[to]} will receive ${money(Math.abs(b))}<small>${PEOPLE[from]} owes ${PEOPLE[to]} · until settled</small>`;
+}
+$('ribbon').onclick = ()=>{
+  const b = balance();
+  $('sDate').value = ymd(new Date());
+  if(Math.abs(b) < 0.01){ $('settleMsg').textContent = 'All settled — nobody owes anything.'; $('sSave').hidden = true; }
+  else{ const to = b>0?'nahin':'amin', from = b>0?'amin':'nahin';
+    $('settleMsg').textContent = `${PEOPLE[from]} pays ${PEOPLE[to]} ${money(Math.abs(b))}. Tap "Mark as settled" once the money is sent — the balance goes back to $0.00.`;
+    $('sSave').hidden = false; }
+  const h = [...state.settlements].sort((a,b)=>b.date.localeCompare(a.date));
+  $('sHist').innerHTML = h.length ? '<b>Past settlements</b>' + h.map(x=>`<div><span>${x.date.slice(5).replace('-','/')} · ${PEOPLE[x.from]} → ${PEOPLE[x.to]}</span><span>${money(x.amount)}</span></div>`).join('') : '';
+  $('settleBg').classList.add('open');
+};
+$('sClose').onclick = ()=> $('settleBg').classList.remove('open');
+$('settleBg').onclick = e=>{ if(e.target.id==='settleBg') $('settleBg').classList.remove('open'); };
+$('sSave').onclick = ()=>{
+  const b = balance(); if(Math.abs(b) < 0.01) return;
+  state.settlements.push({ id:uid(), date:$('sDate').value || ymd(new Date()), from: b>0?'amin':'nahin', to: b>0?'nahin':'amin', amount: Math.abs(b) });
+  save(); $('settleBg').classList.remove('open'); render();
+};
+
+function render(){ renderWeeks(); renderReport(); renderItems(); renderTotal(); renderMonthly(); renderSummary(); renderBalance(); }
 
 /* ---- visit sheet ---- */
 function openSheet(v){
@@ -625,6 +702,7 @@ function openSheet(v){
   $('vDate').value = v ? v.date : mPrefix() + pad(inWeek ? n.getDate() : w.s);
   $('vAmt').value = v ? v.amount : '';
   $('vShop').value = v ? v.shop : '';
+  setPaid(v ? (v.paidBy||'split') : '');
   draftReceipt = v ? v.receipt : ''; showReceipt();
   const list = v ? v.items : pending();
   $('boughtLbl').textContent = v ? 'Items bought' : 'Items bought (ticked since last visit)';
@@ -650,6 +728,7 @@ $('sheetBg').onclick = e=>{ if(e.target.id==='sheetBg') closeSheet(); };
 $('vSave').onclick = async ()=>{
   const date = $('vDate').value;
   if(!date){ alert('Pick a date'); return; }
+  if(!draftPaid){ alert('Who paid? Pick Nahin, Amin or 50-50.'); return; }
   const id = openVisit ? openVisit.id : uid();
   let receipt = draftReceipt;
   if(token && receipt.startsWith('data:')){                 // put the photo in the repo instead of inside data.json
@@ -657,7 +736,7 @@ $('vSave').onclick = async ()=>{
     try{ receipt = await uploadReceipt(id + '-' + Date.now().toString(36), receipt); }catch(e){ alert(e.message + ' — kept on this phone.'); }
     $('vSave').textContent = 'Save';
   }
-  const data = { date, amount:$('vAmt').value, shop:$('vShop').value.trim(), receipt };
+  const data = { date, amount:$('vAmt').value, shop:$('vShop').value.trim(), paidBy: draftPaid, receipt };
   if(openVisit) Object.assign(openVisit, data);
   else{
     const list = pending();
