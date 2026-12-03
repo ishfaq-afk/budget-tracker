@@ -230,5 +230,67 @@
    "amount": 5.2,
    "t": 1796177685019
   }
- ]
+ ],
+ "inventory": [],
+ "wSecs": [
+  {
+   "id": "w-bf",
+   "name": "Breakfast"
+  },
+  {
+   "id": "w-ld",
+   "name": "Lunch & Dinner"
+  }
+ ],
+ "wSecsT": 0,
+ "mSecs": [
+  {
+   "id": "m-sp",
+   "name": "Spice"
+  },
+  {
+   "id": "m-pr",
+   "name": "Protein (meat, fish)"
+  },
+  {
+   "id": "m-gr",
+   "name": "Other groceries"
+  },
+  {
+   "id": "m-cl",
+   "name": "Cleaning items"
+  },
+  {
+   "id": "m-tt",
+   "name": "Trash bags & tissue"
+  }
+ ],
+ "mSecsT": 0,
+ "iSecs": [
+  {
+   "id": "i-vf",
+   "name": "Vegetables & fruits"
+  },
+  {
+   "id": "i-sp",
+   "name": "Spice"
+  },
+  {
+   "id": "i-pr",
+   "name": "Protein (meat, fish)"
+  },
+  {
+   "id": "i-gr",
+   "name": "Other groceries"
+  },
+  {
+   "id": "i-cl",
+   "name": "Cleaning items"
+  },
+  {
+   "id": "i-tt",
+   "name": "Trash bags & tissue"
+  }
+ ],
+ "iSecsT": 0
 }
