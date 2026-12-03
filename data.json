@@ -231,7 +231,17 @@
    "t": 1796177685019
   }
  ],
- "inventory": [],
+ "inventory": [
+  {
+   "id": "adq3yvv",
+   "name": "Trash bag",
+   "qty": 0.5,
+   "unit": "bag",
+   "sec": "i-cl",
+   "upd": "2026-12-03",
+   "t": 1796333949921
+  }
+ ],
  "wSecs": [
   {
    "id": "w-bf",
