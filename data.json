@@ -3,118 +3,140 @@
   {
    "id": "jwtuah3",
    "name": "Cilantro",
-   "unit": "bunch"
+   "unit": "bunch",
+   "sec": "w-ld"
   },
   {
    "id": "le5fdqw",
    "name": "Bell pepper",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "w-ld"
   },
   {
    "id": "yjhol0t",
    "name": "Mushroom",
-   "unit": "pack"
+   "unit": "pack",
+   "sec": "w-ld"
   },
   {
    "id": "5npd0v8",
    "name": "Onion",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "w-ld"
   },
   {
    "id": "cxr3dyk",
    "name": "Green Chili",
-   "unit": "oz"
+   "unit": "oz",
+   "sec": "w-ld"
   },
   {
    "id": "4uzahmd",
    "name": "Tomatoes",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "w-ld"
   },
   {
    "id": "6k0zrhx",
    "name": "Cauliflower",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "w-ld"
   },
   {
    "id": "ikkpwhy",
    "name": "Bottle gourd (লাউ)",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "w-ld"
   },
   {
    "id": "rljdgq4",
    "name": "Banana",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "w-bf"
   }
  ],
- "itemsT": 1796184214225,
+ "itemsT": 1796333821523,
  "mItems": [
   {
    "id": "sst9f7i",
    "name": "Chili powder",
-   "unit": "pack"
+   "unit": "pack",
+   "sec": "m-sp"
   },
   {
    "id": "7fqd6ew",
    "name": "Rice",
-   "unit": "bag"
+   "unit": "bag",
+   "sec": "m-gr"
   },
   {
    "id": "f4ghm14",
    "name": "Red lentils",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "m-gr"
   },
   {
    "id": "p8to18d",
    "name": "Rui fish",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "m-pr"
   },
   {
    "id": "947u3ol",
    "name": "Milk",
-   "unit": "gal"
+   "unit": "gal",
+   "sec": "m-gr"
   },
   {
    "id": "9ygi847",
    "name": "Tea leaves",
-   "unit": "pack"
+   "unit": "pack",
+   "sec": "m-gr"
   },
   {
    "id": "rpov0c3",
    "name": "Mung dal",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "m-gr"
   },
   {
    "id": "nk92asa",
    "name": "Eggs",
-   "unit": "dozen"
+   "unit": "dozen",
+   "sec": "m-pr"
   },
   {
    "id": "kxkj1vj",
    "name": "Potatoes",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "m-gr"
   },
   {
    "id": "wjxa4xt",
    "name": "Garlic",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "m-sp"
   },
   {
    "id": "jqtqysg",
    "name": "Ginger",
-   "unit": "lbs"
+   "unit": "lbs",
+   "sec": "m-sp"
   },
   {
    "id": "hrbyvcw",
    "name": "Turmeric Powder",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "m-sp"
   },
   {
    "id": "wai7j8i",
    "name": "Swai Fish",
-   "unit": "pcs"
+   "unit": "pcs",
+   "sec": "m-pr"
   }
  ],
- "mItemsT": 1796292488937,
+ "mItemsT": 1796333821523,
  "checks": {
   "5npd0v8": {
    "c": false,
@@ -208,5 +230,67 @@
    "amount": 5.2,
    "t": 1796177685019
   }
- ]
+ ],
+ "wSecs": [
+  {
+   "id": "w-bf",
+   "name": "Breakfast"
+  },
+  {
+   "id": "w-ld",
+   "name": "Lunch & Dinner"
+  }
+ ],
+ "mSecs": [
+  {
+   "id": "m-sp",
+   "name": "Spice"
+  },
+  {
+   "id": "m-pr",
+   "name": "Protein (meat, fish)"
+  },
+  {
+   "id": "m-gr",
+   "name": "Other groceries"
+  },
+  {
+   "id": "m-cl",
+   "name": "Cleaning items"
+  },
+  {
+   "id": "m-tt",
+   "name": "Trash bags & tissue"
+  }
+ ],
+ "iSecs": [
+  {
+   "id": "i-vf",
+   "name": "Vegetables & fruits"
+  },
+  {
+   "id": "i-sp",
+   "name": "Spice"
+  },
+  {
+   "id": "i-pr",
+   "name": "Protein (meat, fish)"
+  },
+  {
+   "id": "i-gr",
+   "name": "Other groceries"
+  },
+  {
+   "id": "i-cl",
+   "name": "Cleaning items"
+  },
+  {
+   "id": "i-tt",
+   "name": "Trash bags & tissue"
+  }
+ ],
+ "inventory": [],
+ "wSecsT": 1796333821523,
+ "mSecsT": 1796333821523,
+ "iSecsT": 1796333821523
 }

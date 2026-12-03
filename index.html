@@ -22,7 +22,7 @@
   .month{display:flex;align-items:center;font-weight:600;font-size:14px}
   .month button{border:0;background:none;font-size:20px;padding:0 8px;color:var(--accent)}
   .tabs{display:flex;gap:4px;background:#e9e7e2;border-radius:10px;padding:3px}
-  .tab{flex:1;border:0;background:none;padding:7px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+  .tab{flex:1;border:0;background:none;padding:7px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
   .tab.active{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
   main{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 12px 0}
@@ -102,6 +102,31 @@
   .mstamp{position:absolute;right:14px;top:30px;transform:rotate(-14deg);border:2.5px solid #1f9d55;color:#1f9d55;
           font-weight:900;font-size:16px;letter-spacing:.1em;padding:2px 10px;border-radius:7px;background:rgba(255,255,255,.85)}
   .items .dt{width:36px;font-size:11px;color:var(--muted);text-align:center;flex:none}
+
+  /* sections */
+  .items li.sech{height:20px;border-bottom:0;margin-top:4px;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;justify-content:space-between}
+  .items li.sech:first-child{margin-top:0}
+  .items li.sech.edit{height:30px;gap:6px}
+  .secname{flex:1;min-width:0;height:26px;border:1px solid var(--accent);border-radius:6px;padding:2px 6px;font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;background:#fff}
+  .secbtn{border:0;background:var(--soft);color:var(--accent);width:26px;height:26px;border-radius:6px;font-size:15px;font-weight:800}
+  .secbtn:disabled{opacity:.35}.secbtn.del2{background:#fbe9e9;color:var(--red)}
+  .items li.addsecrow{justify-content:center;height:30px;border-bottom:0}
+  .items li.sech span{color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none}
+  .items .secsel{display:none;width:128px;height:25px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px}
+  .items.editing .secsel{display:block}
+  .items.editing .qty,.items.editing select.unit,.items.editing .dt,.items.editing .step,.items.editing .upd{display:none}
+  .add input{min-width:0}
+  .add .btn{flex:none}
+  .add select.addsec{height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:13px;width:104px;flex:none}
+  /* inventory */
+  .inv li{gap:8px}
+  .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}
+  .step button{border:0;background:#f1f0ec;width:26px;height:25px;font-size:16px;font-weight:700;color:var(--accent)}
+  .step input{width:40px;height:25px;border:0;text-align:center;font-size:15px;background:#fff;-moz-appearance:textfield}
+  .inv .upd{font-size:10.5px;color:var(--muted);width:34px;text-align:right;flex:none}
+  .inv li.out .nm{color:var(--red);font-weight:600}
+  .inv li.out .nm::placeholder{color:var(--red)}
+  .outtag{font-size:10px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:1px 4px;flex:none}
 
   /* who paid */
   .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#e9e7e2;border-radius:9px;padding:3px}
@@ -202,6 +227,7 @@
   <nav class="tabs">
     <button class="tab active" data-tab="weekly">Weekly</button>
     <button class="tab" data-tab="monthly">Monthly</button>
+    <button class="tab" data-tab="inventory">Inventory</button>
     <button class="tab" data-tab="summary">Summary</button>
     <button class="tab" data-tab="schedule">Schedule</button>
   </nav>
@@ -220,7 +246,7 @@
       <p class="label">This week's items <span><span id="itemCount"></span> · <button class="link" id="editBtn">Edit</button></span></p>
       <ul id="items"></ul>
       <div class="add">
-        <input id="newItem" placeholder="Add item…" enterkeyhint="done">
+        <input id="newItem" placeholder="Add item…" enterkeyhint="done"><select class="addsec" id="newSec"></select>
         <button class="btn" id="addBtn">Add</button>
       </div>
       <div class="reset" id="resetLbl"></div>
@@ -243,10 +269,25 @@
       <p class="label">Items <span>bought on · qty · unit · <button class="link" id="mEditBtn">Edit</button></span></p>
       <ul id="mItems"></ul>
       <div class="add">
-        <input id="mNewItem" placeholder="Add monthly item…" enterkeyhint="done">
+        <input id="mNewItem" placeholder="Add monthly item…" enterkeyhint="done"><select class="addsec" id="mNewSec"></select>
         <button class="btn" id="mAddBtn">Add</button>
       </div>
       <div class="reset" id="mResetLbl"></div>
+    </div>
+  </section>
+
+  <section id="inventory" class="panel">
+    <div class="card items inv" id="invCard" style="margin-bottom:0">
+      <p class="label">Inventory at home <span><span id="invCount"></span> · <button class="link" id="invEdit">Edit</button></span></p>
+      <ul id="inv"></ul>
+      <div class="add" style="flex-wrap:wrap">
+        <input id="invName" placeholder="Add item…" enterkeyhint="done" style="flex:1 1 100%">
+        <input id="invQty" type="number" inputmode="decimal" placeholder="qty" style="flex:0 0 60px;text-align:center">
+        <select class="addsec" id="invUnit" style="width:78px"></select>
+        <select class="addsec" id="invSec" style="flex:1;width:auto"></select>
+        <button class="btn" id="invAdd">Add</button>
+      </div>
+      <div class="reset">Use − / + whenever things run out or you restock. Tell Claude to update it too.</div>
     </div>
   </section>
 
@@ -372,6 +413,11 @@ const DEFAULT_ITEMS = [['Cilantro','bunch'],['Bell pepper','pcs'],['Mushroom','p
 const DEFAULT_MONTHLY = [['Chili powder','pack'],['Rice','bag'],['Red lentils','lbs'],['Rui fish','pcs'],['Milk','gal'],['Tea leaves','pack'],
   ['Mung dal','lbs'],['Eggs','dozen'],['Potatoes','lbs'],['Garlic','lbs'],['Ginger','lbs']];
 
+const DEF_W_SECS = [{id:'w-bf',name:'Breakfast'},{id:'w-ld',name:'Lunch & Dinner'}];
+const DEF_I_SECS = [{id:'i-vf',name:'Vegetables & fruits'},{id:'i-sp',name:'Spice'},{id:'i-pr',name:'Protein (meat, fish)'},
+                    {id:'i-gr',name:'Other groceries'},{id:'i-cl',name:'Cleaning items'},{id:'i-tt',name:'Trash bags & tissue'}];
+const DEF_M_SECS = [{id:'m-sp',name:'Spice'},{id:'m-pr',name:'Protein (meat, fish)'},{id:'m-gr',name:'Other groceries'},
+                    {id:'m-cl',name:'Cleaning items'},{id:'m-tt',name:'Trash bags & tissue'}];
 const uid = () => Math.random().toString(36).slice(2,9);
 const pad = n => String(n).padStart(2,'0');
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -387,7 +433,9 @@ const rsrc = r => !r ? '' : r.startsWith('data:') || r.startsWith('http') ? r : 
 function freshState(){
   return { items: DEFAULT_ITEMS.map(([name,unit])=>({id:uid(),name,unit})), itemsT:0,
            mItems: DEFAULT_MONTHLY.map(([name,unit])=>({id:uid(),name,unit})), mItemsT:0,
-           checks:{}, mChecks:{}, period: periodKey(), done:{}, visits:[], settlements:[], deleted:[] };
+           checks:{}, mChecks:{}, period: periodKey(), done:{}, visits:[], settlements:[], inventory:[], deleted:[],
+           wSecs: JSON.parse(JSON.stringify(DEF_W_SECS)), wSecsT:0, mSecs: JSON.parse(JSON.stringify(DEF_M_SECS)), mSecsT:0,
+           iSecs: JSON.parse(JSON.stringify(DEF_I_SECS)), iSecsT:0 };
 }
 function normalize(s){ const f = freshState(); for(const k in f) if(s[k]===undefined) s[k] = f[k]; return s; }
 function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.items) return normalize(s); }catch(e){} return freshState(); }
@@ -399,13 +447,15 @@ function walk(fn){
   Object.entries(state.mChecks).forEach(([m,g])=>Object.entries(g).forEach(([id,o])=>fn(`m:${m}:${id}`,o)));
   state.visits.forEach(v=>fn('v:'+v.id,v));
   state.settlements.forEach(x=>fn('s:'+x.id,x));
+  state.inventory.forEach(x=>fn('i:'+x.id,x));
 }
 const body = o => { const {t, ...r} = o; return JSON.stringify(r); };
-function takeSnap(){ snap = {items:JSON.stringify(state.items), mItems:JSON.stringify(state.mItems)}; walk((k,o)=>snap[k]=body(o)); }
+const LISTS = ['items','mItems','wSecs','mSecs','iSecs'];
+function takeSnap(){ snap = {}; LISTS.forEach(k=>snap[k]=JSON.stringify(state[k])); walk((k,o)=>snap[k]=body(o)); }
 function stampChanges(){
   const now = Date.now();
   walk((k,o)=>{ const j = body(o); if(snap[k]!==j){ o.t = now; snap[k] = j; } });
-  ['items','mItems'].forEach(k=>{ const j = JSON.stringify(state[k]); if(snap[k]!==j){ state[k+'T'] = now; snap[k] = j; } });
+  LISTS.forEach(k=>{ const j = JSON.stringify(state[k]); if(snap[k]!==j){ state[k+'T'] = now; snap[k] = j; } });
 }
 function mergeGroup(L={}, R={}){ const o = {...L}; for(const k in R) if(!o[k] || (R[k].t||0) > (o[k].t||0)) o[k] = R[k]; return o; }
 function merge(L, R){
@@ -417,8 +467,14 @@ function merge(L, R){
   const sm = {}; (L.settlements||[]).forEach(x=>sm[x.id]=x);
   (R.settlements||[]).forEach(x=>{ if(!sm[x.id] || (x.t||0) > (sm[x.id].t||0)) sm[x.id] = x; });
   o.settlements = Object.values(sm).filter(x=>!o.deleted.includes(x.id));
+  const im = {}; (L.inventory||[]).forEach(x=>im[x.id]=x);
+  (R.inventory||[]).forEach(x=>{ if(!im[x.id] || (x.t||0) > (im[x.id].t||0)) im[x.id] = x; });
+  o.inventory = Object.values(im).filter(x=>!o.deleted.includes(x.id));
   if((R.itemsT||0) > (L.itemsT||0)){ o.items = R.items; o.itemsT = R.itemsT; }
   if((R.mItemsT||0) > (L.mItemsT||0)){ o.mItems = R.mItems; o.mItemsT = R.mItemsT; }
+  if((R.wSecsT||0) > (L.wSecsT||0)){ o.wSecs = R.wSecs; o.wSecsT = R.wSecsT; }
+  if((R.mSecsT||0) > (L.mSecsT||0)){ o.mSecs = R.mSecs; o.mSecsT = R.mSecsT; }
+  if((R.iSecsT||0) > (L.iSecsT||0)){ o.iSecs = R.iSecs; o.iSecsT = R.iSecsT; }
   if((R.period||'') > (L.period||'')){ o.period = R.period; o.checks = R.checks||{}; }
   else if(R.period === L.period) o.checks = mergeGroup(L.checks, R.checks);
   o.mChecks = {...L.mChecks}; for(const m in (R.mChecks||{})) o.mChecks[m] = mergeGroup(L.mChecks[m], R.mChecks[m]);
@@ -552,15 +608,18 @@ function renderReport(){
 function renderItems(){
   const ul = $('items'); ul.innerHTML = '';
   $('itemsCard').classList.toggle('editing', editing);
+  const groups = {};
   state.items.forEach((it,idx)=>{
     const d = state.checks[it.id] || {};
     const li = document.createElement('li');
     li.className = d.c ? 'done' : '';
     li.innerHTML = `<input type="checkbox" ${d.c?'checked':''}><input class="nm" ${editing?'':'readonly'}>
       <input class="qty" type="number" inputmode="decimal" placeholder="qty" ${d.v?'disabled':''}>
-      <select>${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      <select class="unit">${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      ${secSelect('w', secOf(it,'w'))}
       <button class="del" aria-label="Remove">×</button>`;
-    const [cb, nm, qty, sel, del] = li.children;
+    const [cb, nm, qty, sel, ss, del] = li.children;
+    ss.onchange = ()=>{ it.sec = ss.value; save(); renderItems(); };
     nm.value = it.name; qty.value = d.q || '';
     if(!UNITS.includes(it.unit)) sel.insertAdjacentHTML('afterbegin', `<option selected>${it.unit}</option>`);
     const entry = ()=> (state.checks[it.id] ||= {c:false, q:'', v:null});
@@ -575,8 +634,9 @@ function renderItems(){
     qty.oninput = ()=>{ entry().q = qty.value; if(qty.value && !cb.checked){ entry().c = true; li.className='done'; cb.checked = true; updateDone(); renderWeeks(); updateCount(); } save(); };
     sel.onchange = ()=>{ it.unit = sel.value; save(); };
     del.onclick = ()=>{ if(confirm(`Remove "${it.name}"?`)){ state.items.splice(idx,1); delete state.checks[it.id]; updateDone(); save(); render(); } };
-    ul.appendChild(li);
+    (groups[secOf(it,'w')] ||= []).push([li, !!d.c]);
   });
+  appendGroups(ul, groups, 'w', editing, renderItems);
   updateCount();
 }
 /* items ticked but not yet saved into a visit — from both the weekly and this month's list */
@@ -601,6 +661,7 @@ let mEditing = false;
 function renderMonthly(){
   const mc = mMonth(), ul = $('mItems'); ul.innerHTML = '';
   $('mItemsCard').classList.toggle('editing', mEditing);
+  const groups = {};
   state.mItems.forEach((it,idx)=>{
     const d = mc[it.id] || {};
     const li = document.createElement('li');
@@ -608,9 +669,11 @@ function renderMonthly(){
     li.innerHTML = `<input type="checkbox" ${d.c?'checked':''}><input class="nm" ${mEditing?'':'readonly'}>
       <span class="dt">${d.c && d.d ? d.d.slice(5).replace('-','/') : ''}</span>
       <input class="qty" type="number" inputmode="decimal" placeholder="qty" ${d.v?'disabled':''}>
-      <select>${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      <select class="unit">${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      ${secSelect('m', secOf(it,'m'))}
       <button class="del" aria-label="Remove">×</button>`;
-    const [cb, nm, dt, qty, sel, del] = li.children;
+    const [cb, nm, dt, qty, sel, ss, del] = li.children;
+    ss.onchange = ()=>{ it.sec = ss.value; save(); renderMonthly(); };
     nm.value = it.name; qty.value = d.q || '';
     if(!UNITS.includes(it.unit)) sel.insertAdjacentHTML('afterbegin', `<option selected>${it.unit}</option>`);
     const entry = ()=> (mc[it.id] ||= {c:false, q:'', v:null, d:''});
@@ -625,8 +688,9 @@ function renderMonthly(){
     qty.oninput = ()=>{ entry().q = qty.value; save(); if(qty.value && !cb.checked){ tickOn(); save(); renderMonthly(); } };
     sel.onchange = ()=>{ it.unit = sel.value; save(); };
     del.onclick = ()=>{ if(confirm(`Remove "${it.name}"?`)){ state.mItems.splice(idx,1); save(); renderMonthly(); } };
-    ul.appendChild(li);
+    (groups[secOf(it,'m')] ||= []).push([li, !!d.c]);
   });
+  appendGroups(ul, groups, 'm', mEditing, renderMonthly);
   const n = state.mItems.filter(i=>mc[i.id]?.c).length, all = state.mItems.length;
   $('mLbl').textContent = new Date(cur.y,cur.m,1).toLocaleString('en-US',{month:'short',year:'numeric'});
   $('mCount').textContent = `${n}/${all} bought`;
@@ -638,7 +702,7 @@ function renderMonthly(){
 }
 $('mAddBtn').onclick = ()=>{
   const v = $('mNewItem').value.trim(); if(!v) return;
-  state.mItems.push({id:uid(), name:v, unit:'pcs'}); save(); $('mNewItem').value=''; renderMonthly();
+  state.mItems.push({id:uid(), name:v, unit:'pcs', sec:$('mNewSec').value}); save(); $('mNewItem').value=''; renderMonthly();
   $('mItems').scrollTop = $('mItems').scrollHeight;
 };
 $('mNewItem').addEventListener('keydown', e=>{ if(e.key==='Enter') $('mAddBtn').click(); });
@@ -707,7 +771,117 @@ $('sSave').onclick = ()=>{
   save(); $('settleBg').classList.remove('open'); render();
 };
 
-function render(){ renderWeeks(); renderReport(); renderItems(); renderTotal(); renderMonthly(); renderSummary(); renderBalance(); }
+/* ---- sections (editable: rename / add / remove / reorder; items point to a section id) ---- */
+const secsOf = kind => ({w:state.wSecs, m:state.mSecs, i:state.iSecs})[kind];
+function guessSec(name, kind){
+  const n = name.toLowerCase();
+  if(kind==='w') return /banana|bread|oat|cereal|jam|butter|juice/.test(n) ? 'w-bf' : 'w-ld';
+  const p = kind==='i' ? 'i-' : 'm-';
+  if(kind==='i' && /cilantro|pepper|mushroom|onion|chili|tomato|cauliflower|gourd|banana|cucumber|potato|apple|lemon|spinach|carrot/.test(n) && !/powder/.test(n)) return 'i-vf';
+  const g = guessM(n); return p + g;
+}
+function guessM(n){
+  if(/powder|turmeric|garlic|ginger|cumin|masala|spice|salt|cinnamon|cardamom|bay leaf/.test(n)) return 'sp';
+  if(/fish|egg|chicken|beef|mutton|meat|goat|shrimp|prawn/.test(n)) return 'pr';
+  if(/trash|garbage|tissue|paper towel|toilet/.test(n)) return 'tt';
+  if(/soap|detergent|dish|clean|bleach|sponge|wipe|lysol/.test(n)) return 'cl';
+  return 'gr';
+}
+function secOf(it, kind){
+  const secs = secsOf(kind);
+  if(secs.some(x=>x.id===it.sec)) return it.sec;
+  const byName = secs.find(x=>x.name===it.sec); if(byName) return byName.id;
+  const g = guessSec(it.name, kind); return secs.some(x=>x.id===g) ? g : secs[secs.length-1].id;
+}
+const secSelect = (kind, cur) => `<select class="secsel">${secsOf(kind).map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}></option>`).join('')}</select>`;
+function fillSecNames(root, kind){ root.querySelectorAll('select.secsel').forEach(sel=>[...sel.options].forEach((o,i)=>o.textContent = secsOf(kind)[i].name)); }
+function appendGroups(ul, groups, kind, isEditing, rerender){
+  const secs = secsOf(kind), list = ({w:state.items, m:state.mItems, i:state.inventory})[kind];
+  secs.forEach((sec,si)=>{
+    const rows = groups[sec.id] || [], h = document.createElement('li');
+    h.className = 'sech' + (isEditing ? ' edit' : '');
+    const cnt = !rows.length ? 'empty' : kind==='i'
+      ? rows.length + (rows.some(r=>r[1]) ? ` · ${rows.filter(r=>r[1]).length} out` : '')
+      : rows.filter(r=>r[1]).length + '/' + rows.length;
+    if(isEditing){
+      h.innerHTML = `<input class="secname" aria-label="Section name"><span>${cnt}</span>
+        <button class="secbtn" data-a="up" aria-label="Move section up"${si===0?' disabled':''}>↑</button>
+        <button class="secbtn del2" data-a="del" aria-label="Delete section">×</button>`;
+      const inp = h.querySelector('input'); inp.value = sec.name;
+      inp.onchange = ()=>{ const v = inp.value.trim(); if(v){ sec.name = v; save(); } rerender(); };
+      h.querySelector('[data-a=up]').onclick = ()=>{ if(si>0){ secs.splice(si-1, 0, secs.splice(si,1)[0]); save(); rerender(); } };
+      h.querySelector('[data-a=del]').onclick = ()=>{
+        if(secs.length===1){ alert('Keep at least one section.'); return; }
+        const to = secs[si===0 ? 1 : 0];
+        if(!confirm(rows.length ? `Delete "${sec.name}"? Its ${rows.length} item(s) move to "${to.name}".` : `Delete "${sec.name}"?`)) return;
+        list.forEach(it=>{ if(secOf(it,kind)===sec.id) it.sec = to.id; });
+        secs.splice(si,1); save(); rerender();
+      };
+    }else{
+      h.innerHTML = `<b></b><span>${cnt}</span>`; h.firstChild.textContent = sec.name;
+    }
+    ul.appendChild(h);
+    rows.forEach(r=>ul.appendChild(r[0]));
+  });
+  if(isEditing){
+    const li = document.createElement('li'); li.className = 'sech addsecrow';
+    li.innerHTML = '<button class="link">+ Add section</button>';
+    li.firstChild.onclick = ()=>{ const n = (prompt('New section name') || '').trim(); if(!n) return;
+      secs.push({id: kind+'-'+uid(), name:n}); save(); rerender(); };
+    ul.appendChild(li);
+  }
+  fillSecNames(ul, kind);
+  const addSel = $(({w:'newSec', m:'mNewSec', i:'invSec'})[kind]), keep = addSel.value;
+  addSel.innerHTML = secs.map(x=>`<option value="${x.id}"></option>`).join('');
+  [...addSel.options].forEach((o,i)=>o.textContent = secs[i].name);
+  addSel.value = secs.some(x=>x.id===keep) ? keep : (kind==='w' && secs.some(x=>x.id==='w-ld') ? 'w-ld' : secs[0].id);
+}
+
+/* ---- inventory: what's at home right now; update any time ---- */
+let invEditing = false;
+$('invUnit').innerHTML = UNITS.map(u=>`<option>${u}</option>`).join('');
+function renderInventory(){
+  const ul = $('inv'); ul.innerHTML = '';
+  $('invCard').classList.toggle('editing', invEditing);
+  const list = [...state.inventory].sort((a,b)=>a.name.localeCompare(b.name));
+  const groups = {};
+  list.forEach(it=>{
+    const li = document.createElement('li'), q = +it.qty || 0;
+    li.className = q <= 0 ? 'out' : '';
+    li.innerHTML = `<input class="nm" ${invEditing?'':'readonly'}>${q<=0?'<span class="outtag">OUT</span>':''}
+      <div class="step"><button aria-label="Less">−</button><input type="number" inputmode="decimal"><button aria-label="More">+</button></div>
+      <select class="unit">${UNITS.map(u=>`<option${u===it.unit?' selected':''}>${u}</option>`).join('')}</select>
+      <span class="upd">${it.upd ? it.upd.slice(5).replace('-','/') : ''}</span>
+      ${secSelect('i', secOf(it,'i'))}
+      <button class="del" aria-label="Remove">×</button>`;
+    li.querySelector('.secsel').onchange = e=>{ it.sec = e.target.value; save(); renderInventory(); };
+    const nm = li.querySelector('.nm'), qi = li.querySelector('.step input'), [minus, plus] = li.querySelectorAll('.step button');
+    nm.value = it.name; qi.value = q;
+    const setQ = v => { it.qty = Math.max(0, Math.round(v*100)/100); it.upd = ymd(new Date()); save(); renderInventory(); };
+    minus.onclick = ()=> setQ(q - 1);
+    plus.onclick  = ()=> setQ(q + 1);
+    qi.onchange   = ()=> setQ(parseFloat(qi.value)||0);
+    nm.onchange   = ()=>{ const v = nm.value.trim(); if(v){ it.name = v; save(); } else nm.value = it.name; };
+    li.querySelector('select.unit').onchange = e=>{ it.unit = e.target.value; save(); };
+    li.querySelector('.del').onclick = ()=>{ if(confirm(`Remove "${it.name}" from inventory?`)){ state.deleted.push(it.id); state.inventory = state.inventory.filter(x=>x!==it); save(); renderInventory(); } };
+    (groups[secOf(it,'i')] ||= []).push([li, q <= 0]);
+  });
+  appendGroups(ul, groups, 'i', invEditing, renderInventory);
+  const out = list.filter(x=>(+x.qty||0)<=0).length;
+  $('invCount').textContent = `${list.length} items` + (out ? ` · ${out} out` : '');
+}
+$('invAdd').onclick = ()=>{
+  const n = $('invName').value.trim(); if(!n) return;
+  const ex = state.inventory.find(x=>x.name.toLowerCase()===n.toLowerCase());
+  const q = parseFloat($('invQty').value)||0;
+  if(ex){ ex.qty = q; ex.unit = $('invUnit').value; ex.upd = ymd(new Date()); }
+  else state.inventory.push({id:uid(), name:n, qty:q, unit:$('invUnit').value, sec:$('invSec').value, upd:ymd(new Date())});
+  $('invName').value = ''; $('invQty').value = ''; save(); renderInventory();
+};
+$('invName').addEventListener('keydown', e=>{ if(e.key==='Enter') $('invAdd').click(); });
+$('invEdit').onclick = ()=>{ invEditing=!invEditing; $('invEdit').textContent = invEditing?'Done':'Edit'; renderInventory(); };
+
+function render(){ renderInventory(); renderWeeks(); renderReport(); renderItems(); renderTotal(); renderMonthly(); renderSummary(); renderBalance(); }
 
 /* ---- visit sheet ---- */
 function openSheet(v){
@@ -785,7 +959,7 @@ $('viewer').onclick = ()=> $('viewer').classList.remove('open');
 /* ---- items ---- */
 $('addBtn').onclick = ()=>{
   const v = $('newItem').value.trim(); if(!v) return;
-  state.items.push({id:uid(), name:v, unit:'pcs'}); updateDone(); save(); $('newItem').value=''; render();
+  state.items.push({id:uid(), name:v, unit:'pcs', sec:$('newSec').value}); updateDone(); save(); $('newItem').value=''; render();
   $('items').scrollTop = $('items').scrollHeight;
 };
 $('newItem').addEventListener('keydown', e=>{ if(e.key==='Enter') $('addBtn').click(); });
