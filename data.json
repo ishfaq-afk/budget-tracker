@@ -107,9 +107,14 @@
    "id": "hrbyvcw",
    "name": "Turmeric Powder",
    "unit": "pcs"
+  },
+  {
+   "id": "wai7j8i",
+   "name": "Swai Fish",
+   "unit": "pcs"
   }
  ],
- "mItemsT": 1796292477000,
+ "mItemsT": 1796292488937,
  "checks": {
   "5npd0v8": {
    "c": false,
