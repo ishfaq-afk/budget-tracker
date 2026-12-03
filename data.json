@@ -102,9 +102,14 @@
    "id": "jqtqysg",
    "name": "Ginger",
    "unit": "lbs"
+  },
+  {
+   "id": "hrbyvcw",
+   "name": "Turmeric Powder",
+   "unit": "pcs"
   }
  ],
- "mItemsT": 1796159053549,
+ "mItemsT": 1796292477000,
  "checks": {
   "5npd0v8": {
    "c": false,
