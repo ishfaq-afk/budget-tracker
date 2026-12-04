@@ -302,10 +302,10 @@
    },
    "1emvxbi": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "5.07",
+    "v": "0ky6bp3",
     "d": "2026-12-04",
-    "t": 1796426290493
+    "t": 1796427709793
    },
    "kxkj1vj": {
     "c": true,
@@ -414,6 +414,37 @@
     }
    ],
    "t": 1796426274153
+  },
+  {
+   "id": "0ky6bp3",
+   "date": "2026-12-04",
+   "shop": "Pak Halal Meat Market",
+   "amount": "55.64",
+   "receipt": "receipts/2026-12-04-0ky6bp3.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Beef",
+     "qty": "5.07",
+     "unit": "lbs",
+     "price": 50.65
+    },
+    {
+     "name": "Lemongrass",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 4.99
+    }
+   ],
+   "receiptTotal": "64.61",
+   "excluded": [
+    {
+     "name": "Tea rusk",
+     "price": 8.97,
+     "by": "amin"
+    }
+   ],
+   "t": 1796427709793
   }
  ],
  "deleted": [
