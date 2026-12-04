@@ -742,6 +742,9 @@ function setPaid(p){ draftPaid = p; [...$('vPaid').children].forEach(b=>b.classL
 function balance(){
   let b = 0;
   state.visits.forEach(v=>{ const a = parseFloat(v.amount)||0; if(v.paidBy==='nahin') b += a/2; else if(v.paidBy==='amin') b -= a/2; });
+  /* excluded items marked by:'amin'/'nahin' are that person's own: they owe whoever paid for them */
+  state.visits.forEach(v=>{ const ns = v.paidBy==='nahin' ? 1 : v.paidBy==='amin' ? 0 : 0.5;
+    (v.excluded||[]).forEach(e=>{ const p = +e.price||0; if(e.by==='amin') b += ns*p; else if(e.by==='nahin') b -= (1-ns)*p; }); });
   state.settlements.forEach(x=>{ b += x.to==='nahin' ? -x.amount : x.amount; });
   return Math.round(b*100)/100;
 }
@@ -900,7 +903,7 @@ function openSheet(v){
   list.forEach((i,k)=>{ const row = $('bought').children[k]; row.children[0].textContent = i.name; row.children[1].textContent = (i.qty?i.qty+' ':'')+i.unit; });
   if(v && v.excluded && v.excluded.length){
     const ex = document.createElement('div'); ex.className = 'none';
-    ex.textContent = `Excluded (not mine): ${v.excluded.map(e=>e.name).join(', ')} — ${money(v.excluded.reduce((s,e)=>s+(+e.price||0),0))}` +
+    ex.textContent = `Excluded (not shared): ${v.excluded.map(e=>e.name+(e.by?` (${PEOPLE[e.by]})`:'')).join(', ')} — ${money(v.excluded.reduce((s,e)=>s+(+e.price||0),0))}` +
                      (v.receiptTotal ? ` · receipt total ${money(+v.receiptTotal)}` : '');
     $('bought').appendChild(ex);
   }

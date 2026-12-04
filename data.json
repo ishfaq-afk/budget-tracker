@@ -170,21 +170,21 @@
  "checks": {
   "5npd0v8": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424685398
+   "q": "7.04",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "4uzahmd": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424548711
+   "q": "3.5",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "jwtuah3": {
    "c": true,
    "q": "1",
-   "v": null,
-   "t": 1796424533997
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "rljdgq4": {
    "c": false,
@@ -212,43 +212,43 @@
   },
   "z2s2vrr": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424267752
+   "q": "3.38",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "ikkpwhy": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424350647
+   "q": "1.79",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "knuuyz4": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424401437
+   "q": "2",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "9jzju3b": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424473833
+   "q": "4",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   },
   "6k0zrhx": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796424555316
+   "q": "2",
+   "v": "2n9vzk8",
+   "t": 1796426274153
   }
  },
  "mChecks": {
   "2026-12": {
    "7fqd6ew": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "1",
+    "v": "2n9vzk8",
     "d": "2026-12-04",
-    "t": 1796424725770
+    "t": 1796426274153
    },
    "nk92asa": {
     "c": false,
@@ -294,23 +294,120 @@
    },
    "hrbyvcw": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "1",
+    "v": "2n9vzk8",
     "d": "2026-12-04",
-    "t": 1796424779742
+    "t": 1796426274153
    },
    "f4ghm14": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "4",
+    "v": "2n9vzk8",
     "d": "2026-12-04",
-    "t": 1796425025416
+    "t": 1796426274153
    }
   }
  },
  "period": "2026-11-30",
  "done": {},
- "visits": [],
+ "visits": [
+  {
+   "id": "2n9vzk8",
+   "date": "2026-12-04",
+   "shop": "Pioneer Cash & Carry",
+   "amount": "69.17",
+   "receipt": "receipts/2026-12-04-2n9vzk8.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Cauliflower",
+     "qty": "2",
+     "unit": "pcs",
+     "price": 8.98
+    },
+    {
+     "name": "Cilantro",
+     "qty": "1",
+     "unit": "bunch",
+     "price": 0.49
+    },
+    {
+     "name": "Spinach",
+     "qty": "2",
+     "unit": "pcs",
+     "price": 3.58
+    },
+    {
+     "name": "করোলা",
+     "qty": "3.38",
+     "unit": "lbs",
+     "price": 5.03
+    },
+    {
+     "name": "Turmeric Powder",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 3.49
+    },
+    {
+     "name": "Red lentils",
+     "qty": "4",
+     "unit": "lbs",
+     "price": 5.49
+    },
+    {
+     "name": "Onion",
+     "qty": "7.04",
+     "unit": "lbs",
+     "price": 5.58
+    },
+    {
+     "name": "Rice",
+     "qty": "1",
+     "unit": "bag",
+     "price": 22.99
+    },
+    {
+     "name": "Tomatoes",
+     "qty": "3.5",
+     "unit": "lbs",
+     "price": 10.47
+    },
+    {
+     "name": "Bottle gourd (লাউ)",
+     "qty": "1.79",
+     "unit": "lbs",
+     "price": 1.41
+    },
+    {
+     "name": "Lemon",
+     "qty": "4",
+     "unit": "pcs",
+     "price": 1.56
+    },
+    {
+     "name": "Paper bag",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 0.1
+    }
+   ],
+   "receiptTotal": "77.62",
+   "excluded": [
+    {
+     "name": "Radish (muli)",
+     "price": 5.78,
+     "by": "amin"
+    },
+    {
+     "name": "Persimmon",
+     "price": 2.67,
+     "by": "amin"
+    }
+   ],
+   "t": 1796426274153
+  }
+ ],
  "deleted": [
   "2isp5bl",
   "59ekkl1"

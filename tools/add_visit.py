@@ -12,6 +12,9 @@ Rules (agreed with the owner):
 - --paid is who paid: nahin, amin or split (50-50). Ask the owner if not told.
 - Items NOT on either list are someone else's (friends pay back later): they are left
   out of the visit and their price (plus any tax given as "tax") is subtracted from the total.
+- Item with "by":"amin" or "by":"nahin" is that person's own: excluded from the shared amount,
+  and the page adds it to what they owe whoever paid.
+- Item with "shared":true but not on a list is counted in the shared amount without ticking anything.
 """
 import argparse, json, random, string, time, datetime, shutil, os, sys
 
@@ -54,11 +57,15 @@ def main():
     mine, excluded = [], []
     for it in json.loads(a.items):
         k = it['name'].strip().lower()
-        if k in weekly or k in monthly:
+        if (k in weekly or k in monthly) and not it.get('by'):
             name = (weekly.get(k) or monthly.get(k))['name']          # use the list's spelling
             mine.append({**it, 'name': name})
+        elif it.get('shared') and not it.get('by'):                    # shared but not on a list: counted, not ticked
+            mine.append({k2: v for k2, v in it.items() if k2 != 'shared'})
         else:
-            excluded.append({'name': it['name'], 'price': round(float(it.get('price', 0)) + float(it.get('tax', 0)), 2)})
+            e = {'name': it['name'], 'price': round(float(it.get('price', 0)) + float(it.get('tax', 0)), 2)}
+            if it.get('by') in ('nahin', 'amin'): e['by'] = it['by']   # one person's own item: they owe the payer
+            excluded.append(e)
     if any(not e['price'] for e in excluded):
         sys.exit('Excluded item without a price: ' + ', '.join(e['name'] for e in excluded if not e['price']))
     total = float(a.total)
