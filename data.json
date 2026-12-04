@@ -158,9 +158,15 @@
    "name": "গোল মরিচের গুড়া",
    "unit": "pcs",
    "sec": "m-sp"
+  },
+  {
+   "id": "1emvxbi",
+   "name": "Beef",
+   "unit": "pcs",
+   "sec": "m-pr"
   }
  ],
- "mItemsT": 1796424910185,
+ "mItemsT": 1796426275132,
  "checks": {
   "5npd0v8": {
    "c": true,
