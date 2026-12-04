@@ -152,9 +152,15 @@
    "name": "Swai Fish",
    "unit": "pcs",
    "sec": "m-pr"
+  },
+  {
+   "id": "34fwfu8",
+   "name": "গোল মরিচের গুড়া",
+   "unit": "pcs",
+   "sec": "m-sp"
   }
  ],
- "mItemsT": 1796333821523,
+ "mItemsT": 1796424910185,
  "checks": {
   "5npd0v8": {
    "c": true,
