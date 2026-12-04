@@ -100,12 +100,6 @@
    "sec": "m-pr"
   },
   {
-   "id": "947u3ol",
-   "name": "Milk",
-   "unit": "gal",
-   "sec": "m-gr"
-  },
-  {
    "id": "9ygi847",
    "name": "Tea leaves",
    "unit": "pack",
@@ -166,7 +160,7 @@
    "sec": "m-pr"
   }
  ],
- "mItemsT": 1796426275132,
+ "mItemsT": 1796426470439,
  "checks": {
   "5npd0v8": {
    "c": true,
