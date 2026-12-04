@@ -235,7 +235,7 @@
   {
    "id": "adq3yvv",
    "name": "Trash bag",
-   "qty": 2.0,
+   "qty": 2,
    "unit": "weeks",
    "sec": "i-cl",
    "upd": "2026-12-03",
@@ -244,7 +244,7 @@
   {
    "id": "f2d4fpj",
    "name": "Bell pepper",
-   "qty": 3.0,
+   "qty": 3,
    "unit": "pcs",
    "upd": "2026-12-03",
    "t": 1796360360106,
@@ -253,7 +253,7 @@
   {
    "id": "0813luo",
    "name": "Green Chili",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "weeks",
    "upd": "2026-12-03",
    "t": 1796360360106,
@@ -262,7 +262,7 @@
   {
    "id": "4kudxay",
    "name": "Roti",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "weeks",
    "upd": "2026-12-03",
    "t": 1796360360106,
@@ -271,7 +271,7 @@
   {
    "id": "8raofii",
    "name": "Eggs",
-   "qty": 3.0,
+   "qty": 3,
    "unit": "days",
    "upd": "2026-12-03",
    "t": 1796360360106,
@@ -280,7 +280,7 @@
   {
    "id": "iob4vg7",
    "name": "Shrimp",
-   "qty": 3.0,
+   "qty": 3,
    "unit": "weeks",
    "upd": "2026-12-03",
    "t": 1796360360106,
