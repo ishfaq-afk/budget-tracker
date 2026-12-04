@@ -235,11 +235,56 @@
   {
    "id": "adq3yvv",
    "name": "Trash bag",
-   "qty": 0.5,
-   "unit": "bag",
+   "qty": 2.0,
+   "unit": "weeks",
    "sec": "i-cl",
    "upd": "2026-12-03",
-   "t": 1796333949921
+   "t": 1796360360106
+  },
+  {
+   "id": "f2d4fpj",
+   "name": "Bell pepper",
+   "qty": 3.0,
+   "unit": "pcs",
+   "upd": "2026-12-03",
+   "t": 1796360360106,
+   "sec": "i-vf"
+  },
+  {
+   "id": "0813luo",
+   "name": "Green Chili",
+   "qty": 1.0,
+   "unit": "weeks",
+   "upd": "2026-12-03",
+   "t": 1796360360106,
+   "sec": "i-vf"
+  },
+  {
+   "id": "4kudxay",
+   "name": "Roti",
+   "qty": 1.0,
+   "unit": "weeks",
+   "upd": "2026-12-03",
+   "t": 1796360360106,
+   "sec": "i-gr"
+  },
+  {
+   "id": "8raofii",
+   "name": "Eggs",
+   "qty": 3.0,
+   "unit": "days",
+   "upd": "2026-12-03",
+   "t": 1796360360106,
+   "sec": "i-pr"
+  },
+  {
+   "id": "iob4vg7",
+   "name": "Shrimp",
+   "qty": 3.0,
+   "unit": "weeks",
+   "upd": "2026-12-03",
+   "t": 1796360360106,
+   "sec": "i-pr"
   }
  ],
  "wSecs": [
