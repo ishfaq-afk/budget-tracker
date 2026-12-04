@@ -53,9 +53,15 @@
    "name": "Banana",
    "unit": "pcs",
    "sec": "w-bf"
+  },
+  {
+   "id": "z2s2vrr",
+   "name": "করোলা",
+   "unit": "pcs",
+   "sec": "w-ld"
   }
  ],
- "itemsT": 1796333888673,
+ "itemsT": 1796424259193,
  "mItems": [
   {
    "id": "sst9f7i",
