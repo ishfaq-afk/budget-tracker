@@ -618,7 +618,7 @@
   {
    "id": "8raofii",
    "name": "Eggs",
-   "qty": 63.0,
+   "qty": 63,
    "unit": "pcs",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -753,7 +753,7 @@
   {
    "id": "c2sep5t",
    "name": "Rui fish",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "pcs",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -762,7 +762,7 @@
   {
    "id": "hmyffr6",
    "name": "Dried red chili",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "pack",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -780,7 +780,7 @@
   {
    "id": "adyiq6x",
    "name": "Mushroom",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "pack",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -789,7 +789,7 @@
   {
    "id": "yebl08k",
    "name": "Swai Fish",
-   "qty": 4.0,
+   "qty": 4,
    "unit": "lbs",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -798,7 +798,7 @@
   {
    "id": "tw1u719",
    "name": "Pink salmon",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "pack",
    "upd": "2026-12-04",
    "t": 1796438820561,
@@ -807,7 +807,7 @@
   {
    "id": "f4e49d5",
    "name": "Black pepper",
-   "qty": 2.0,
+   "qty": 2,
    "unit": "pack",
    "upd": "2026-12-04",
    "t": 1796438922080,
