@@ -182,9 +182,9 @@
   },
   "rljdgq4": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796433279067
+   "q": "3.53",
+   "v": "vbog5qo",
+   "t": 1796438820526
   },
   "yzzj4s1": {
    "c": false,
@@ -236,9 +236,9 @@
   },
   "yjhol0t": {
    "c": true,
-   "q": "",
-   "v": null,
-   "t": 1796433732833
+   "q": "1",
+   "v": "vbog5qo",
+   "t": 1796438820526
   }
  },
  "mChecks": {
@@ -251,11 +251,11 @@
     "t": 1796426274153
    },
    "nk92asa": {
-    "c": false,
-    "q": "",
-    "v": null,
-    "d": "",
-    "t": 1796162860887
+    "c": true,
+    "q": "5",
+    "v": "vbog5qo",
+    "d": "2026-12-04",
+    "t": 1796438820526
    },
    "wjxa4xt": {
     "c": true,
@@ -322,10 +322,10 @@
    },
    "p8to18d": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "1",
+    "v": "r4m2m9f",
     "d": "2026-12-04",
-    "t": 1796431112239
+    "t": 1796438820491
    },
    "34fwfu8": {
     "c": true,
@@ -336,10 +336,10 @@
    },
    "wai7j8i": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "4",
+    "v": "vbog5qo",
     "d": "2026-12-04",
-    "t": 1796433850836
+    "t": 1796438820526
    }
   }
  },
@@ -474,6 +474,84 @@
     }
    ],
    "t": 1796427709793
+  },
+  {
+   "id": "r4m2m9f",
+   "date": "2026-12-04",
+   "shop": "Taj Mahal Groceries",
+   "amount": "31.98",
+   "receipt": "receipts/2026-12-04-r4m2m9f.jpg",
+   "paidBy": "amin",
+   "items": [
+    {
+     "name": "Rui fish",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 27.99
+    },
+    {
+     "name": "Dried red chili",
+     "qty": "1",
+     "unit": "pack",
+     "price": 3.99
+    }
+   ],
+   "receiptTotal": "31.98",
+   "excluded": [],
+   "t": 1796438820491
+  },
+  {
+   "id": "vbog5qo",
+   "date": "2026-12-04",
+   "shop": "Walmart",
+   "amount": "48.24",
+   "receipt": "receipts/2026-12-04-vbog5qo.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Eggs",
+     "qty": "5",
+     "unit": "dozen",
+     "price": 9.56
+    },
+    {
+     "name": "Banana",
+     "qty": "3.53",
+     "unit": "lbs",
+     "price": 1.77
+    },
+    {
+     "name": "Mushroom",
+     "qty": "1",
+     "unit": "pack",
+     "price": 4.47
+    },
+    {
+     "name": "Swai Fish",
+     "qty": "4",
+     "unit": "lbs",
+     "price": 15.62
+    },
+    {
+     "name": "Pink salmon",
+     "qty": "1",
+     "unit": "pack",
+     "price": 16.82
+    }
+   ],
+   "receiptTotal": "62.49",
+   "excluded": [
+    {
+     "name": "গোল মরিচের গুড়া",
+     "price": 13.4
+    },
+    {
+     "name": "Mini pumpkin",
+     "price": 0.85,
+     "by": "nahin"
+    }
+   ],
+   "t": 1796438820526
   }
  ],
  "deleted": [
@@ -538,10 +616,10 @@
   {
    "id": "8raofii",
    "name": "Eggs",
-   "qty": 3,
+   "qty": 63.0,
    "unit": "pcs",
-   "upd": "2026-12-03",
-   "t": 1796360475682,
+   "upd": "2026-12-04",
+   "t": 1796438820561,
    "sec": "i-pr"
   },
   {
@@ -669,6 +747,69 @@
    "upd": "2026-12-04",
    "t": 1796428192526,
    "sec": "i-pr"
+  },
+  {
+   "id": "c2sep5t",
+   "name": "Rui fish",
+   "qty": 1.0,
+   "unit": "pcs",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-pr"
+  },
+  {
+   "id": "hmyffr6",
+   "name": "Dried red chili",
+   "qty": 1.0,
+   "unit": "pack",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-sp"
+  },
+  {
+   "id": "rog8fnb",
+   "name": "Banana",
+   "qty": 3.53,
+   "unit": "lbs",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-vf"
+  },
+  {
+   "id": "adyiq6x",
+   "name": "Mushroom",
+   "qty": 1.0,
+   "unit": "pack",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-vf"
+  },
+  {
+   "id": "yebl08k",
+   "name": "Swai Fish",
+   "qty": 4.0,
+   "unit": "lbs",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-pr"
+  },
+  {
+   "id": "tw1u719",
+   "name": "Pink salmon",
+   "qty": 1.0,
+   "unit": "pack",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-pr"
+  },
+  {
+   "id": "f4e49d5",
+   "name": "গোল মরিচের গুড়া",
+   "qty": 2.0,
+   "unit": "pack",
+   "upd": "2026-12-04",
+   "t": 1796438820561,
+   "sec": "i-sp"
   }
  ],
  "wSecs": [
