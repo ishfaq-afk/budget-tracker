@@ -527,7 +527,7 @@
   {
    "id": "e8n64oa",
    "name": "Cauliflower",
-   "qty": 2.0,
+   "qty": 2,
    "unit": "pcs",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -536,7 +536,7 @@
   {
    "id": "zxchq8p",
    "name": "Cilantro",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "bunch",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -545,7 +545,7 @@
   {
    "id": "uq135h5",
    "name": "Spinach",
-   "qty": 2.0,
+   "qty": 2,
    "unit": "pcs",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -590,7 +590,7 @@
   {
    "id": "bggoqab",
    "name": "Lemon",
-   "qty": 4.0,
+   "qty": 4,
    "unit": "pcs",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -599,7 +599,7 @@
   {
    "id": "pdg5unc",
    "name": "Turmeric Powder",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "lbs",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -608,7 +608,7 @@
   {
    "id": "rbtlz94",
    "name": "Red lentils",
-   "qty": 4.0,
+   "qty": 4,
    "unit": "lbs",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -617,7 +617,7 @@
   {
    "id": "8s3sp7g",
    "name": "Rice",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "bag",
    "upd": "2026-12-04",
    "t": 1796428192526,
@@ -626,7 +626,7 @@
   {
    "id": "k51cydr",
    "name": "Lemongrass tea",
-   "qty": 1.0,
+   "qty": 1,
    "unit": "pack",
    "upd": "2026-12-04",
    "t": 1796428192526,
