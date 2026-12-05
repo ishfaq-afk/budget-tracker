@@ -16,7 +16,8 @@ Rules (agreed with the owner):
   and the page adds it to what they owe whoever paid.
 - Item with "shared":true but not on a list is counted in the shared amount without ticking anything.
 """
-import argparse, json, random, string, time, datetime, shutil, os, sys
+import argparse, json, random, string, time, datetime, shutil, os, sys, unicodedata
+N = lambda x: unicodedata.normalize('NFC', x).strip().lower()   # Bengali letters can be typed two ways
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESET_HOUR = 8
@@ -52,11 +53,11 @@ def main():
         receipt = f'receipts/{a.date}-{vid}.jpg'
         shutil.copy(a.receipt, os.path.join(ROOT, receipt))
 
-    weekly = {i['name'].strip().lower(): i for i in d['items']}
-    monthly = {i['name'].strip().lower(): i for i in d['mItems']}
+    weekly = {N(i['name']): i for i in d['items']}
+    monthly = {N(i['name']): i for i in d['mItems']}
     mine, excluded = [], []
     for it in json.loads(a.items):
-        k = it['name'].strip().lower()
+        k = N(it['name'])
         if (k in weekly or k in monthly) and not it.get('by'):
             name = (weekly.get(k) or monthly.get(k))['name']          # use the list's spelling
             mine.append({**it, 'name': name})
@@ -76,7 +77,7 @@ def main():
 
     in_week = a.date >= pk
     for it in mine:
-        k = it['name'].lower()
+        k = N(it['name'])
         if k in weekly and in_week:
             d['checks'][weekly[k]['id']] = {'c': True, 'q': str(it.get('qty', '')), 'v': vid, 't': t}
         elif k in monthly:

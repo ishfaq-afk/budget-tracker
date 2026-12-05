@@ -329,10 +329,10 @@
    },
    "34fwfu8": {
     "c": true,
-    "q": "",
-    "v": null,
+    "q": "2",
+    "v": "vbog5qo",
     "d": "2026-12-04",
-    "t": 1796433395322
+    "t": 1796438835377
    },
    "wai7j8i": {
     "c": true,
@@ -504,7 +504,7 @@
    "id": "vbog5qo",
    "date": "2026-12-04",
    "shop": "Walmart",
-   "amount": "48.24",
+   "amount": "61.64",
    "receipt": "receipts/2026-12-04-vbog5qo.jpg",
    "paidBy": "nahin",
    "items": [
@@ -537,21 +537,23 @@
      "qty": "1",
      "unit": "pack",
      "price": 16.82
+    },
+    {
+     "name": "গোল মরিচের গুড়া",
+     "qty": "2",
+     "unit": "pcs",
+     "price": 13.4
     }
    ],
    "receiptTotal": "62.49",
    "excluded": [
-    {
-     "name": "গোল মরিচের গুড়া",
-     "price": 13.4
-    },
     {
      "name": "Mini pumpkin",
      "price": 0.85,
      "by": "nahin"
     }
    ],
-   "t": 1796438820526
+   "t": 1796438835377
   }
  ],
  "deleted": [
@@ -804,7 +806,7 @@
   },
   {
    "id": "f4e49d5",
-   "name": "গোল মরিচের গুড়া",
+   "name": "গোল মরিচের গুড়া",
    "qty": 2.0,
    "unit": "pack",
    "upd": "2026-12-04",
