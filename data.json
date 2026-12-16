@@ -155,7 +155,20 @@
   }
  ],
  "mItemsT": 1796438922080,
- "checks": {},
+ "checks": {
+  "jwtuah3": {
+   "c": true,
+   "q": "1",
+   "v": "8ch4ajp",
+   "t": 1797404044286
+  },
+  "9jzju3b": {
+   "c": true,
+   "q": "1",
+   "v": "8ch4ajp",
+   "t": 1797404044286
+  }
+ },
  "mChecks": {
   "2026-12": {
    "7fqd6ew": {
@@ -469,6 +482,37 @@
     }
    ],
    "t": 1796438922080
+  },
+  {
+   "id": "8ch4ajp",
+   "date": "2026-12-15",
+   "shop": "Superior Grocers",
+   "amount": "4.62",
+   "receipt": "receipts/2026-12-15-8ch4ajp.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Cilantro",
+     "qty": "1",
+     "unit": "bunch",
+     "price": 0.44
+    },
+    {
+     "name": "Lemon",
+     "qty": "1",
+     "unit": "bag",
+     "price": 1.99
+    },
+    {
+     "name": "Mint",
+     "qty": "1",
+     "unit": "bunch",
+     "price": 2.19
+    }
+   ],
+   "receiptTotal": "4.62",
+   "excluded": [],
+   "t": 1797404044286
   }
  ],
  "deleted": [
