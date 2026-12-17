@@ -167,6 +167,24 @@
    "q": "1",
    "v": "8ch4ajp",
    "t": 1797404044286
+  },
+  "rljdgq4": {
+   "c": true,
+   "q": "2.33",
+   "v": "8zil2gy",
+   "t": 1797490440750
+  },
+  "knuuyz4": {
+   "c": true,
+   "q": "2",
+   "v": "8zil2gy",
+   "t": 1797490440750
+  },
+  "4uzahmd": {
+   "c": true,
+   "q": "2.29",
+   "v": "8zil2gy",
+   "t": 1797490440750
   }
  },
  "mChecks": {
@@ -513,6 +531,49 @@
    "receiptTotal": "4.62",
    "excluded": [],
    "t": 1797404044286
+  },
+  {
+   "id": "8zil2gy",
+   "date": "2026-12-16",
+   "shop": "Superior Grocers",
+   "amount": "14.60",
+   "receipt": "receipts/2026-12-16-8zil2gy.jpg",
+   "paidBy": "amin",
+   "items": [
+    {
+     "name": "Banana",
+     "qty": "2.33",
+     "unit": "lbs",
+     "price": 1.84
+    },
+    {
+     "name": "Spinach",
+     "qty": "2",
+     "unit": "pcs",
+     "price": 2.38
+    },
+    {
+     "name": "Tomatoes",
+     "qty": "2.29",
+     "unit": "lbs",
+     "price": 6.85
+    },
+    {
+     "name": "Avocado",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 0.99
+    },
+    {
+     "name": "Spoon set",
+     "qty": "1",
+     "unit": "pack",
+     "price": 2.54
+    }
+   ],
+   "receiptTotal": "14.60",
+   "excluded": [],
+   "t": 1797490440750
   }
  ],
  "deleted": [
