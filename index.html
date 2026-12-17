@@ -763,7 +763,7 @@ $('ribbon').onclick = ()=>{
     $('settleMsg').textContent = `${PEOPLE[from]} pays ${PEOPLE[to]} ${money(Math.abs(b))}. Tap "Mark as settled" once the money is sent — the balance goes back to $0.00.`;
     $('sSave').hidden = false; }
   const h = [...state.settlements].sort((a,b)=>b.date.localeCompare(a.date));
-  $('sHist').innerHTML = h.length ? '<b>Past settlements</b>' + h.map(x=>`<div><span>${x.date.slice(5).replace('-','/')} · ${PEOPLE[x.from]} → ${PEOPLE[x.to]}</span><span>${money(x.amount)}</span></div>`).join('') : '';
+  $('sHist').innerHTML = h.length ? '<b>Past settlements</b>' + h.map(x=>`<div><span>${x.date.slice(5).replace('-','/')} · ${x.note ? x.note : PEOPLE[x.from]+' → '+PEOPLE[x.to]}</span><span>${money(x.amount)}</span></div>`).join('') : '';
   $('settleBg').classList.add('open');
 };
 $('sClose').onclick = ()=> $('settleBg').classList.remove('open');

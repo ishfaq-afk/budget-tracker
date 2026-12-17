@@ -578,7 +578,8 @@
  ],
  "deleted": [
   "2isp5bl",
-  "59ekkl1"
+  "59ekkl1",
+  "wqkrfn4"
  ],
  "settlements": [
   {
@@ -606,12 +607,13 @@
    "t": 1797194101705
   },
   {
-   "id": "wqkrfn4",
+   "id": "oaeuaa4",
    "date": "2026-12-15",
    "from": "amin",
    "to": "nahin",
-   "amount": 2.31,
-   "t": 1797404064319
+   "amount": 6.0,
+   "t": 1797490565551,
+   "note": "Earlier balance: Nahin owed Amin $6"
   }
  ],
  "inventory": [
