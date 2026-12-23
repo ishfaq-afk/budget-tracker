@@ -65,9 +65,15 @@
    "name": "Lemon",
    "unit": "pcs",
    "sec": "w-ld"
+  },
+  {
+   "id": "spi9dsk",
+   "name": "Tea snacks",
+   "unit": "pack",
+   "sec": "w-sn"
   }
  ],
- "itemsT": 1797194126240,
+ "itemsT": 1798009891088,
  "mItems": [
   {
    "id": "sst9f7i",
@@ -155,7 +161,14 @@
   }
  ],
  "mItemsT": 1796438922080,
- "checks": {},
+ "checks": {
+  "spi9dsk": {
+   "c": true,
+   "q": "1",
+   "v": "39ueqce",
+   "t": 1798009891404
+  }
+ },
  "mChecks": {
   "2026-12": {
    "7fqd6ew": {
@@ -195,10 +208,10 @@
    },
    "9ygi847": {
     "c": true,
-    "q": "",
-    "v": null,
-    "d": "2026-12-04",
-    "t": 1796420832562
+    "q": "1",
+    "v": "39ueqce",
+    "d": "2026-12-21",
+    "t": 1798009891404
    },
    "rpov0c3": {
     "c": true,
@@ -543,6 +556,31 @@
    "receiptTotal": "14.60",
    "excluded": [],
    "t": 1797490440750
+  },
+  {
+   "id": "39ueqce",
+   "date": "2026-12-21",
+   "shop": "Taj Mahal Groceries",
+   "amount": "16.48",
+   "receipt": "receipts/2026-12-21-39ueqce.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Tea snacks",
+     "qty": "1",
+     "unit": "pack",
+     "price": 4.49
+    },
+    {
+     "name": "Tea leaves",
+     "qty": "1",
+     "unit": "pack",
+     "price": 11.99
+    }
+   ],
+   "receiptTotal": "16.48",
+   "excluded": [],
+   "t": 1798009891404
   }
  ],
  "deleted": [
@@ -829,9 +867,13 @@
   {
    "id": "w-ld",
    "name": "Lunch & Dinner"
+  },
+  {
+   "id": "w-sn",
+   "name": "Snacks"
   }
  ],
- "wSecsT": 0,
+ "wSecsT": 1798009891088,
  "mSecs": [
   {
    "id": "m-sp",
