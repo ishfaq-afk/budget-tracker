@@ -158,15 +158,39 @@
    "name": "Beef",
    "unit": "pcs",
    "sec": "m-pr"
+  },
+  {
+   "id": "vm30vwz",
+   "name": "Salt",
+   "unit": "pcs",
+   "sec": "m-sp"
   }
  ],
- "mItemsT": 1796438922080,
+ "mItemsT": 1798344779000,
  "checks": {
   "spi9dsk": {
    "c": true,
    "q": "1",
    "v": "39ueqce",
    "t": 1798009891404
+  },
+  "5npd0v8": {
+   "c": true,
+   "q": "6.15",
+   "v": "sizl5ht",
+   "t": 1798344779030
+  },
+  "jwtuah3": {
+   "c": true,
+   "q": "1",
+   "v": "sizl5ht",
+   "t": 1798344779030
+  },
+  "4uzahmd": {
+   "c": true,
+   "q": "3.48",
+   "v": "sizl5ht",
+   "t": 1798344779030
   }
  },
  "mChecks": {
@@ -243,10 +267,10 @@
    },
    "kxkj1vj": {
     "c": true,
-    "q": "",
-    "v": null,
-    "d": "2026-12-04",
-    "t": 1796427486290
+    "q": "3.47",
+    "v": "sizl5ht",
+    "d": "2026-12-23",
+    "t": 1798344779030
    },
    "p8to18d": {
     "c": true,
@@ -268,6 +292,13 @@
     "v": "vbog5qo",
     "d": "2026-12-04",
     "t": 1796438820526
+   },
+   "vm30vwz": {
+    "c": true,
+    "q": "1",
+    "v": "sizl5ht",
+    "d": "2026-12-23",
+    "t": 1798344779030
    }
   }
  },
@@ -581,6 +612,49 @@
    "receiptTotal": "16.48",
    "excluded": [],
    "t": 1798009891404
+  },
+  {
+   "id": "sizl5ht",
+   "date": "2026-12-23",
+   "shop": "Superior Grocers",
+   "amount": "20.58",
+   "receipt": "receipts/2026-12-23-sizl5ht.jpg",
+   "paidBy": "nahin",
+   "items": [
+    {
+     "name": "Onion",
+     "qty": "6.15",
+     "unit": "lbs",
+     "price": 4.24
+    },
+    {
+     "name": "Cilantro",
+     "qty": "1",
+     "unit": "bunch",
+     "price": 0.5
+    },
+    {
+     "name": "Salt",
+     "qty": "1",
+     "unit": "pcs",
+     "price": 1.99
+    },
+    {
+     "name": "Tomatoes",
+     "qty": "3.48",
+     "unit": "lbs",
+     "price": 10.41
+    },
+    {
+     "name": "Potatoes",
+     "qty": "3.47",
+     "unit": "lbs",
+     "price": 3.44
+    }
+   ],
+   "receiptTotal": "20.58",
+   "excluded": [],
+   "t": 1798344779030
   }
  ],
  "deleted": [
